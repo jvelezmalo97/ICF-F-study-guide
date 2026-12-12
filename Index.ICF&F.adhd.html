@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICF&amp;F · Opciones, riesgo y valoración, explicado simple</title>
+<meta name="description" content="Los puntos más importantes de International Corporate Finance &amp; Fintech (MBA, Módulo 9, INCAE), explicados de forma simple, con la sesión y el minuto de cada afirmación.">
+<style>
+/* Paleta tomada de la guía original (vino, oliva, oro, arena, tomate) sobre superficie neutra. */
+:root{
+  --paper:#FAF8F5; --card:#FFFFFF; --ink:#2A2522; --ink2:#5E4A38; --muted:#7F6042;
+  --wine:#7B2549; --wine-mark:#9C3560; --wine-tint:#F6ECF0;
+  --olive:#7E8022; --pine:#374518; --olive-tint:#F3F4E6;
+  --gold:#D7AF5D; --gold-tint:#FBF5E6; --sand:#B38E6A; --sand-tint:#F5EEE6;
+  --tomato:#B84200; --tomato-tint:#FCEFE6; --line:#E4DDD3;
+  --radius:10px; --w:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--wine)} a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px} .skip:focus{left:12px;top:12px;background:var(--card);padding:8px 12px;z-index:9}
+
+/* Cabecera */
+.hero{border-bottom:1px solid var(--line);background:var(--card)}
+.hero .wrap{padding-top:40px;padding-bottom:32px}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px}
+h1{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.15;margin:0 0 12px;color:var(--wine);letter-spacing:-.01em;text-wrap:balance}
+.lede{font-size:1.08rem;max-width:68ch;margin:0;color:var(--ink2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+
+/* Navegación */
+.toc{position:sticky;top:0;z-index:5;background:rgba(250,248,245,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toc ol{display:flex;gap:4px;margin:0;padding:8px 0;list-style:none;overflow-x:auto;scrollbar-width:thin}
+.toc a{display:block;white-space:nowrap;padding:6px 11px;border-radius:999px;font-size:.84rem;text-decoration:none;color:var(--ink2)}
+.toc a:hover{background:var(--sand-tint);color:var(--wine)}
+
+/* Secciones */
+main{padding:8px 0 56px}
+section.block{padding:40px 0 8px;border-top:1px solid var(--line)}
+section.block:first-of-type{border-top:0}
+.kicker{font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 4px}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 8px;color:var(--wine);text-wrap:balance}
+h3{font-size:1.05rem;margin:0 0 8px;color:var(--ink)}
+h4{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+.intro{max-width:72ch;color:var(--ink2);margin:0 0 20px}
+p{margin:0 0 12px} ul,ol{margin:0 0 12px;padding-left:1.25em} li{margin:0 0 5px}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));margin:0 0 16px}
+.cols.wide{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card>:last-child{margin-bottom:0}
+
+/* Cifras clave */
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));margin:0 0 16px;padding:0;list-style:none}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--sand);border-radius:var(--radius);padding:14px 16px;margin:0}
+.kpi .n{display:block;font-size:1.9rem;line-height:1.1;font-weight:650;color:var(--wine);font-variant-numeric:tabular-nums}
+.kpi .l{display:block;font-size:.88rem;color:var(--ink);margin-top:4px;line-height:1.35}
+
+/* Ideas de la síntesis */
+.ideas{counter-reset:i;list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.ideas li{counter-increment:i;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px 14px 58px;position:relative;margin:0}
+.ideas li::before{content:counter(i);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--wine-tint);color:var(--wine);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.ideas b{color:var(--wine)}
+
+/* Listas de definición */
+dl.kv{display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:0;margin:0}
+dl.kv dt{font-weight:600;padding:9px 12px 9px 0;border-top:1px solid var(--line)}
+dl.kv dd{margin:0;padding:9px 0;border-top:1px solid var(--line);color:var(--ink2)}
+dl.kv dt:first-of-type,dl.kv dt:first-of-type+dd{border-top:0}
+dl.gloss{display:grid;gap:10px 24px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin:0}
+dl.gloss div{border-left:3px solid var(--sand);padding:2px 0 2px 12px}
+dl.gloss dt{font-weight:650;color:var(--ink)} dl.gloss dd{margin:0;color:var(--ink2);font-size:.94rem}
+
+/* Tablas */
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:560px}
+caption{caption-side:top;text-align:left;padding:14px 16px 10px;font-weight:650;color:var(--ink)}
+caption small{display:block;font-weight:400;color:var(--muted);font-size:.84rem;margin-top:2px}
+th,td{padding:10px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+thead th{background:var(--sand-tint);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);font-weight:650;white-space:nowrap}
+tbody th{font-weight:650;color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.pick>*{background:var(--gold-tint)} tr.pick th{box-shadow:inset 3px 0 0 var(--gold)}
+tfoot td{font-size:.84rem;color:var(--muted);background:var(--paper)}
+
+/* Avisos: siempre con etiqueta de texto, nunca solo color */
+.note{border:1px solid var(--line);border-left:4px solid var(--gold);background:var(--gold-tint);border-radius:var(--radius);padding:12px 16px;margin:0 0 16px}
+.note.exam{border-left-color:var(--wine);background:var(--wine-tint)}
+.note.warn{border-left-color:var(--tomato);background:var(--tomato-tint)}
+.note.ok{border-left-color:var(--olive);background:var(--olive-tint)}
+.note>:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-right:6px;color:var(--ink2)}
+.exam .tag{color:var(--wine)} .warn .tag{color:var(--tomato)} .ok .tag{color:var(--pine)}
+
+/* Citas de tiempo y fuente */
+.ts{font:500 .76rem/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--muted);font-style:normal}
+.ts::before{content:"⟨"} .ts::after{content:"⟩"}
+.formula{font:600 1.05rem/1.5 "Cambria Math",Cambria,Georgia,serif;background:var(--sand-tint);border-radius:8px;padding:10px 14px;margin:0 0 12px;color:var(--ink);overflow-x:auto;white-space:nowrap}
+
+/* Pasos */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:0;font-size:.92rem;color:var(--ink2)}
+.steps li::before{content:"Paso " counter(s);display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+.steps b{display:block;color:var(--ink)}
+
+/* Barras del libro de órdenes: compra y venta, con el valor siempre en texto */
+.legend{display:flex;gap:16px;font-size:.84rem;color:var(--ink2);padding:0 16px 10px;margin:0;list-style:none}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:2px;min-width:150px}
+.bar{height:9px;border-radius:0 4px 4px 0;min-width:2px}
+.bar.buy,.legend .buy{background:var(--wine-mark)} .bar.sell,.legend .sell{background:var(--olive)}
+
+/* Buscador: icono en el menú que se expande a barra; resultados con contexto */
+.toc>.wrap:first-child{display:flex;align-items:center;gap:6px}
+.toc ol{flex:1;min-width:0}
+.sbtn{flex:none;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--wine);display:grid;place-items:center;cursor:pointer}
+.sbtn[hidden]{display:none}
+.sbtn:hover{background:var(--sand-tint)}
+.sbtn:focus-visible,.sres button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sbar{display:none;flex:1;min-width:0;align-items:center;gap:6px;padding:7px 0;margin:0}
+.toc.searching ol,.toc.searching .sopen{display:none}
+.toc.searching .sbar{display:flex}
+.sbar input{flex:1;min-width:0;font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.sbar input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.scount{font-size:.8rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sres{display:none;position:relative;list-style:none;margin:0;padding:0;max-height:min(42vh,360px);overflow-y:auto;border-top:1px solid var(--line)}
+.toc.searching .sres:not(:empty){display:block}
+.sres li{margin:0;border-bottom:1px solid var(--line)}
+.sres li:last-child{border-bottom:0}
+.sres button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;padding:9px 10px;cursor:pointer;color:var(--ink2)}
+.sres button:hover,.sres button[aria-current=true]{background:var(--gold-tint)}
+.sres button[aria-current=true]{box-shadow:inset 3px 0 0 var(--gold)}
+.sres .where{display:block;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:1px}
+.sres .snip{display:block;font-size:.9rem;line-height:1.45}
+.sres .more{padding:9px 10px;font-size:.84rem;color:var(--muted)}
+mark{background:none;color:var(--wine);font-weight:650;box-shadow:inset 0 -2px 0 var(--gold)}
+.hit{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
+tr.hit,caption.hit{outline:0} tr.hit>*,caption.hit{background:var(--gold-tint)} caption.hit{box-shadow:inset 3px 0 0 var(--gold)}
+.toc.searching{background:var(--paper)}
+@media (pointer:coarse){.sbtn{width:44px;height:44px}}
+@media (max-width:480px){.scount{display:none}}
+
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:.86rem}
+@media (max-width:560px){dl.kv{grid-template-columns:1fr} dl.kv dd{border-top:0;padding-top:0} .hero .wrap{padding-top:28px}}
+@media (pointer:coarse){.toc a{padding:12px 14px}} /* pantallas táctiles: botones del menú de 44 px de alto */
+@media print{.toc,.skip{display:none} body{background:#fff;font-size:11pt} .card,.kpi,.tbl,.note,.steps li,.ideas li{break-inside:avoid} section.block{padding-top:18px} a{color:inherit;text-decoration:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Diagramas de pago y de costo: una sola línea por figura, color fijo, sin JS */
+.figs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));margin:0 0 16px}
+.fig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.fig svg{display:block;width:100%;height:auto;max-height:230px}
+.fig p{font-size:.88rem;color:var(--ink2);margin:6px 0 0}
+.fig .ax{stroke:var(--sand);stroke-width:1}
+.fig .ln{fill:none;stroke:var(--wine-mark);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.fig text{font:12px "Segoe UI",system-ui,sans-serif;fill:var(--ink2)}
+section.block>h3{margin-top:28px;font-size:1.15rem;color:var(--wine)}
+@media print{.fig{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">International Corporate Finance &amp; Fintech · MBA Módulo 9 · INCAE</p>
+    <h1>Opciones, riesgo y valoración: lo esencial, explicado simple</h1>
+    <p class="lede">Los puntos más importantes de todo el curso, contados para alguien de 15 años: primero la idea con palabras de todos los días, después el número de la clase y el minuto en que el profesor lo dijo. Opciones, gestión de riesgos y valoración llevan más espacio.</p>
+    <ul class="meta">
+      <li><b>Fuente principal:</b> 17 transcripciones (16 clases y el aviso del examen)</li>
+      <li><b>Apoyo:</b> la guía «Index.ICF&amp;F.General», los casos del curso y los dos casos de práctica</li>
+      <li><b>Citas:</b> <cite class="ts">S4 38:30</cite> = sesión 4, minuto 38:30 de la grabación</li>
+      <li><b>«En simple»:</b> comparación de esta guía, no palabras del profesor</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Secciones">
+  <div class="wrap">
+    <button class="sbtn sopen" type="button" aria-label="Buscar en el documento" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+    <ol>
+      <li><a href="#sintesis">Síntesis</a></li>
+      <li><a href="#examen">Examen</a></li>
+      <li><a href="#opciones">1 · Opciones</a></li>
+      <li><a href="#riesgo">2 · Gestión de riesgos</a></li>
+      <li><a href="#valoracion">3 · Valoración</a></li>
+      <li><a href="#reales">4 · Opciones reales</a></li>
+      <li><a href="#fintech">5 · Fintech</a></li>
+      <li><a href="#formulas">Fórmulas</a></li>
+      <li><a href="#glosario">Glosario</a></li>
+      <li><a href="#fuentes">Fuentes</a></li>
+    </ol>
+    <form class="sbar" role="search">
+      <input type="search" aria-label="Buscar en el documento" placeholder="Busca una palabra o una frase" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <span class="scount" aria-live="polite"></span>
+      <button class="sbtn sprev" type="button" aria-label="Resultado anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button class="sbtn snext" type="button" aria-label="Resultado siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="sbtn sclose" type="button" aria-label="Cerrar la búsqueda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </form>
+  </div>
+  <div class="wrap"><ul class="sres" aria-label="Resultados de la búsqueda"></ul></div>
+</nav>
+
+<main id="contenido" class="wrap">
+<article>
+
+<!-- ============ SÍNTESIS ============ -->
+<section class="block" id="sintesis" aria-labelledby="h-sintesis">
+  <p class="kicker">Síntesis</p>
+  <h2 id="h-sintesis">Cinco ideas y diez cifras</h2>
+  <p class="intro">Si solo lees una pantalla, que sea esta. Cada idea se explica más abajo con su ejemplo de clase.</p>
+  <div class="note ok">
+    <p><span class="tag">Ruta de 10 minutos</span>Lee esta sección, después <a href="#examen">el examen</a> y al final <a href="#formulas">las fórmulas</a>. El resto es para cuando una idea no quede clara.</p>
+  </div>
+  <ol class="ideas">
+    <li><b>Una opción es un derecho que se paga.</b> Te deja comprar (<span lang="en">call</span>) o vender (<span lang="en">put</span>) a un precio ya fijado, y solo la usas si te conviene. Quita la pérdida, pero no es gratis. Un <span lang="en">forward</span> no es un derecho: es una obligación. <cite class="ts">S1 19:10–19:19; 45:47</cite> <cite class="ts">S2 11:05</cite></li>
+    <li><b>Exposición es la pendiente.</b> Mide cuánto cambia tu plata cuando se mueve algo que no controlas. Cubrirse es sumar un flujo con la pendiente contraria. <cite class="ts">S4 38:30; 39:39</cite></li>
+    <li><b>Lo que paga igual, cuesta igual.</b> Si dos paquetes entregan lo mismo al final, hoy valen lo mismo. Con esa regla se le pone precio a una opción: vale lo que cuesta copiarla. <cite class="ts">S2 58:38; 1:04:02</cite> <cite class="ts">S3 16:32–18:10</cite></li>
+    <li><b>Cada riesgo se cuenta una sola vez.</b> Va en el flujo o va en la tasa, nunca en los dos. Y el flujo y la tasa tienen que estar en la misma moneda. <cite class="ts">S9 30:27–30:36</cite> <cite class="ts">S8 10:29</cite></li>
+    <li><b>Antes de calcular, dibuja el mapa.</b> Escribe qué es S, quién gana cuando sube y qué parte del proyecto es cada pieza del modelo. Sin eso, todo sale al revés. <cite class="ts">S7 45:21</cite> <cite class="ts">S12 1:01:40</cite></li>
+  </ol>
+
+  <h3>Cifras de opciones y gestión de riesgos</h3>
+  <ul class="kpis" aria-label="Cifras de opciones y gestión de riesgos">
+    <li class="kpi"><span class="n">43 de 100</span><span class="l">millones de dólares: lo que valía la apuesta de Libia sobre Citigroup frente a lo que pagó</span></li>
+    <li class="kpi"><span class="n">€25 M</span><span class="l">exposición de AIFS: 25.000 estudiantes por €1.000 cada uno</span></li>
+    <li class="kpi"><span class="n">95 %</span><span class="l">R² del <span lang="en">heating oil</span> con el combustible de avión: la mejor cobertura para JetBlue</span></li>
+    <li class="kpi"><span class="n">$295 M</span><span class="l">pierde GM cada año si el yen cae 20 %, según la cadena del caso</span></li>
+    <li class="kpi"><span class="n">7,01 %</span><span class="l">paga Disney por su deuda en yenes con el <span lang="en">swap</span>; pidiendo directo, 7,75 %</span></li>
+  </ul>
+  <p class="intro" style="font-size:.88rem">Fuentes: <cite class="ts">S3 56:36; 1:09:23</cite> <cite class="ts">S4 31:11; 38:30</cite> <cite class="ts">S5 1:17:10</cite> <cite class="ts">S7 35:38</cite> <cite class="ts">S6 46:26; 1:04:32</cite></p>
+
+  <h3>Cifras de valoración, opciones reales y fintech</h3>
+  <ul class="kpis" aria-label="Cifras de valoración, opciones reales y fintech">
+    <li class="kpi"><span class="n">€92.495</span><span class="l">vale el proyecto de Ariel en México: igual por la ruta en pesos que por la ruta en euros</span></li>
+    <li class="kpi"><span class="n">23,1 %</span><span class="l">WACC de la planta de AES en Pakistán; la misma planta en EE. UU.: 9,6 %</span></li>
+    <li class="kpi"><span class="n">19,6</span><span class="l">vale AquaBounty tratada como opción; el árbol ingenuo daba cerca de 22</span></li>
+    <li class="kpi"><span class="n">80 %</span><span class="l">del valor en el DCF de Laura Martin era valor terminal</span></li>
+    <li class="kpi"><span class="n">1.515</span><span class="l">DAI cuesta sacar 1 ETH de un fondo de 100 ETH a 1.500: el precio se mueve solo</span></li>
+  </ul>
+  <p class="intro" style="font-size:.88rem">Fuentes: <cite class="ts">S8 43:00–44:51</cite> <cite class="ts">S9 53:39–53:43; 1:06:47</cite> <cite class="ts">S12 53:16–56:25</cite> <cite class="ts">S14 52:08</cite> <cite class="ts">S16 1:06:23–1:11:00</cite></p>
+</section>
+
+<!-- ============ EXAMEN ============ -->
+<section class="block" id="examen" aria-labelledby="h-examen">
+  <p class="kicker">Lo que dijo en clase</p>
+  <h2 id="h-examen">El examen: qué entra y cómo se resuelven los dos casos de práctica</h2>
+  <p class="intro">El profesor anunció el tema en una frase: «<span lang="en">Risk management, or cross-border evaluation</span>». Y dijo que será «<span lang="en">something pretty similar to the cases I have lodged there</span>». <cite class="ts">Examen 00:18–00:24</cite></p>
+
+  <div class="cols wide">
+    <div class="card">
+      <h3>Formato, tal como lo anunció</h3>
+      <dl class="kv">
+        <dt>Tema</dt><dd>Gestión de riesgos o valoración entre países. No queda claro si serán los dos o uno solo: prepara ambos. Los temas llegaron por anuncio en Canvas. <cite class="ts">Examen 00:10–00:18</cite></dd>
+        <dt>Se parece a</dt><dd>Los casos que subió. En la carpeta del curso hay dos con el nombre «Pre Examen»: F. Mayer Imports y Nextel Perú. <cite class="ts">Examen 00:24</cite></dd>
+        <dt>Idioma</dt><dd>Sube la versión en inglés y en español; se responde en cualquiera. <cite class="ts">Examen 00:01–00:05</cite></dd>
+        <dt>Material</dt><dd>Sin internet. Apuntes en PDF o Word; hay acceso a PDF, Word y Excel: «<span lang="en">The rest, no</span>». Apuntes en papel, sí. <cite class="ts">Examen 01:22–02:15</cite></dd>
+        <dt>Excel</dt><dd>Sí se usa. <cite class="ts">Examen 02:24–02:39</cite></dd>
+      </dl>
+    </div>
+    <div>
+      <div class="note exam">
+        <p><span class="tag">Para el examen</span>Esta página es HTML. Un compañero preguntó por ese formato y la lista de acceso quedó en PDF, Word y Excel. Para llevarla: Ctrl + P y «Guardar como PDF». <cite class="ts">Examen 01:41–02:09</cite></p>
+      </div>
+      <div class="note">
+        <p><span class="tag">Dato</span>Desde la sesión 15 avisó: «<span lang="en">no more numbers</span>». Fintech es discusión; los cálculos están en las sesiones 1 a 14. <cite class="ts">S15 00:00–00:07</cite></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Cinco avisos de examen que dio durante el curso</caption>
+      <thead><tr><th scope="col">Aviso</th><th scope="col">Qué dijo</th><th scope="col">Dónde repasarlo</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Confundir <span lang="en">call</span> con <span lang="en">put</span></th><td>«<span lang="en">A classic mistake in exams. You get the name wrong, and then everything is wrong.</span>» <cite class="ts">S1 23:16</cite></td><td><a href="#opciones">Sección 1</a></td></tr>
+        <tr><th scope="row">Confundir los dos dibujos</th><td>Valor al vencimiento y ganancia no son el mismo diagrama. Si usas el equivocado, todo sale mal. <cite class="ts">S1 33:37–33:48</cite></td><td><a href="#opciones">Sección 1</a></td></tr>
+        <tr><th scope="row">La pendiente</th><td>Dijo que es alta la probabilidad de que algo de esto entre en el examen. <cite class="ts">S4 47:02</cite></td><td><a href="#riesgo">Sección 2</a></td></tr>
+        <tr><th scope="row">Definir S</th><td>«<span lang="en">The first thing you do is write down the S</span>». Puede poner la definición contraria a la de clase. <cite class="ts">S7 45:21; 56:05</cite></td><td><a href="#riesgo">Sección 2</a></td></tr>
+        <tr><th scope="row">Medir la exposición</th><td>Usó el caso GM una vez como examen: «<span lang="en">it was a massacre</span>». La exposición se mide en unidades del activo, no en dólares. <cite class="ts">S7 42:11–44:14</cite></td><td><a href="#riesgo">Sección 2</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="mayer">Caso de práctica 1 · F. Mayer Imports (gestión de riesgos)</h3>
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Una empresa australiana compra comida en Europa por unos €70 millones al año. Cobra en dólares australianos y paga en euros. Si el dólar australiano se debilita, la misma comida le cuesta más.</p>
+  </div>
+  <div class="cols wide">
+    <div class="card">
+      <h4>Datos del caso</h4>
+      <dl class="kv">
+        <dt>Cotización</dt><dd>AUD/EUR = euros por 1 dólar australiano. Más alto es mejor para el importador.</dd>
+        <dt>Presupuesto</dt><dd>0,6900: con esa tasa fijó sus precios del año.</dd>
+        <dt><span lang="en">Forward</span></dt><dd>0,6910 a cuatro meses (spot 0,6980 menos 70 puntos).</dd>
+        <dt>Hoy se cubre</dt><dd>30–40 % de la exposición, de forma esporádica.</dd>
+        <dt>Subir precios</dt><dd>Renegociar con clientes grandes tarda más de cuatro meses.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h4>Lo que ofrece el banco</h4>
+      <dl class="kv">
+        <dt><span lang="en">Put</span> 0,6910</dt><dd>Prima de 2,13 % (unos 146 puntos).</dd>
+        <dt><span lang="en">Put</span> 0,6860</dt><dd>Prima de 1,81 % (unos 124 puntos).</dd>
+        <dt><span lang="en">Collar</span> 1</dt><dd>Piso 0,6860 y techo 0,6942, sin prima.</dd>
+        <dt><span lang="en">Collar</span> 2</dt><dd>Piso 0,6810 y techo 0,6983, sin prima.</dd>
+        <dt><span lang="en">Knock-in</span></dt><dd>Piso 0,6890 sin prima; si el mercado toca 0,7140, queda amarrado a 0,6890.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <ol class="steps" aria-label="Cómo se resuelve F. Mayer">
+    <li><b>Escribe S</b>S = euros por 1 AUD. F. Mayer pierde cuando S baja. <cite class="ts">S7 45:21</cite></li>
+    <li><b>Mide la pendiente</b>Paga unos €70 millones al año: cada centavo que baja S le cuesta cerca de AU$1,5 millones. <cite class="ts">cálculo propio</cite></li>
+    <li><b>Compara con el <span lang="en">forward</span></b>La vara es 0,6910, no el spot: es lo que puede asegurar hoy sin pagar prima.</li>
+    <li><b>Arma la tabla</b>Para cada instrumento, qué tasa consigue si S termina bajo, igual o alto.</li>
+    <li><b>Elige por el peor caso</b>Qué escenario no aguanta la empresa y cuánto volumen es seguro. <cite class="ts">S4 1:09:38–1:12:57</cite></li>
+  </ol>
+
+  <div class="tbl">
+    <table>
+      <caption>Tasa que consigue F. Mayer según dónde termine el tipo de cambio<small>Euros por AUD a los cuatro meses. Más alto es mejor.</small></caption>
+      <thead><tr><th scope="col">Instrumento</th><th scope="col" class="num">S = 0,65</th><th scope="col" class="num">0,69</th><th scope="col" class="num">0,70</th><th scope="col" class="num">0,71</th><th scope="col" class="num">0,72</th><th scope="col">En una frase</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sin cobertura</th><td class="num">0,6500</td><td class="num">0,6900</td><td class="num">0,7000</td><td class="num">0,7100</td><td class="num">0,7200</td><td>Gana y pierde todo el movimiento.</td></tr>
+        <tr class="pick"><th scope="row"><span lang="en">Forward</span> 0,6910</th><td class="num">0,6910</td><td class="num">0,6910</td><td class="num">0,6910</td><td class="num">0,6910</td><td class="num">0,6910</td><td>Tasa fija y sin prima: la vara de comparación.</td></tr>
+        <tr><th scope="row"><span lang="en">Put</span> 0,6910</th><td class="num">0,6764</td><td class="num">0,6764</td><td class="num">0,6854</td><td class="num">0,6954</td><td class="num">0,7054</td><td>Le gana al <span lang="en">forward</span> solo si S pasa de 0,7056.</td></tr>
+        <tr><th scope="row"><span lang="en">Put</span> 0,6860</th><td class="num">0,6736</td><td class="num">0,6776</td><td class="num">0,6876</td><td class="num">0,6976</td><td class="num">0,7076</td><td>Le gana al <span lang="en">forward</span> si S pasa de 0,7034.</td></tr>
+        <tr><th scope="row"><span lang="en">Collar</span> 1</th><td class="num">0,6860</td><td class="num">0,6900</td><td class="num">0,6942</td><td class="num">0,6942</td><td class="num">0,6942</td><td>Piso y techo cercanos.</td></tr>
+        <tr><th scope="row"><span lang="en">Collar</span> 2</th><td class="num">0,6810</td><td class="num">0,6900</td><td class="num">0,6983</td><td class="num">0,6983</td><td class="num">0,6983</td><td>Piso más bajo a cambio de un techo más alto.</td></tr>
+        <tr><th scope="row"><span lang="en">Knock-in</span></th><td class="num">0,6890</td><td class="num">0,6900</td><td class="num">0,7000</td><td class="num">0,7100</td><td class="num">0,6890</td><td>En 0,71 vale solo si nunca tocó 0,7140; para llegar a 0,72 ya lo tocó.</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="7">Cálculo propio con los precios indicativos del caso; no hay solución oficial. Tasa con <span lang="en">put</span> = el mayor entre S y el <span lang="en">strike</span>, menos la prima en puntos.</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="card">
+    <h4>Cómo leer la tabla</h4>
+    <ul>
+      <li>El <span lang="en">forward</span> asegura 0,6910, por encima del presupuesto de 0,6900.</li>
+      <li>Los <span lang="en">puts</span> dejan ganar si el AUD sube, pero su piso (0,6764 y 0,6736) queda debajo del presupuesto: la prima se paga siempre. <cite class="ts">S4 46:29</cite></li>
+      <li>Los <span lang="en">collars</span> no cuestan prima porque entregan toda la ganancia por encima del techo.</li>
+      <li>El <span lang="en">knock-in</span> da el mejor piso sin prima, pero castiga justo cuando el mercado se movió a favor.</li>
+      <li>El volumen de compras es incierto: cubrir el 100 % con <span lang="en">forwards</span> puede dejar más expuesto que antes; en la práctica se cubre menos. <cite class="ts">S4 43:55; 1:05:16</cite></li>
+    </ul>
+  </div>
+
+  <h3 id="nextel">Caso de práctica 2 · Nextel Perú (valoración entre países)</h3>
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Entel compró Nextel Perú por unos $400 millones. La pregunta es qué rendimiento mínimo debía pedirle a ese negocio, sabiendo que está en un país emergente. Ese rendimiento mínimo es el costo de capital.</p>
+  </div>
+  <div class="cols wide">
+    <div class="card">
+      <h4>Datos del caso</h4>
+      <dl class="kv">
+        <dt>Moneda</dt><dd>Nextel Perú opera y reporta en dólares.</dd>
+        <dt>Tasa sin riesgo</dt><dd>3,08 %: bono de EE. UU. al 1 de abril de 2013.</dd>
+        <dt>Prima de mercado</dt><dd>5 %; algunos analistas usan 7 % para América Latina.</dd>
+        <dt>Beta del negocio</dt><dd>≈ 0,73: mediana de empresas comparables, sin deuda.</dd>
+        <dt>Crecimiento</dt><dd>3 % de largo plazo en EE. UU.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h4>Ideas de clase que aplican</h4>
+      <ul>
+        <li>El <span lang="en">spread</span> soberano es un cajón donde entra de todo: moneda, regulación, expropiación. <cite class="ts">S9 55:02; 1:00:01</cite></li>
+        <li>Si ya bajaste los flujos por un riesgo, no lo sumes otra vez en la tasa. <cite class="ts">S9 30:27</cite></li>
+        <li>Recomendación del profesor: poner en el flujo todos los riesgos que se pueda. <cite class="ts">S9 1:05:59</cite></li>
+        <li>La beta se mide contra el mercado de los dueños; si son internacionales, contra el mercado mundial. <cite class="ts">S9 34:52</cite></li>
+      </ul>
+    </div>
+  </div>
+
+  <ol class="steps" aria-label="Cómo se resuelve Nextel Perú">
+    <li><b>Moneda</b>Flujos en dólares, tasa en dólares. <cite class="ts">S8 10:29</cite></li>
+    <li><b>Beta sin deuda</b>Toma empresas parecidas y quítales el efecto de la deuda: ≈ 0,73. <cite class="ts">S9 41:31</cite></li>
+    <li><b>CAPM base</b>3,08 % + 0,73 × 5 % = 6,73 %: el mismo negocio sin riesgo país.</li>
+    <li><b>Prima por país</b>Mídela de más de una forma y decide cómo sumarla (tabla).</li>
+    <li><b>Flujo implícito</b>Con precio de $400 M: flujo del año 1 = 400 × (tasa − crecimiento).</li>
+  </ol>
+
+  <div class="tbl">
+    <table>
+      <caption>Costo de capital de Nextel Perú según cómo se mida y cómo se sume el riesgo país<small>Tres formas de sumar: entera, multiplicada por la beta, o con λ = 1,33 (100 % de ventas locales frente a 75 % de la empresa peruana promedio).</small></caption>
+      <thead><tr><th scope="col">Cómo se mide la prima</th><th scope="col" class="num">Prima</th><th scope="col" class="num">Entera</th><th scope="col" class="num">Por beta</th><th scope="col" class="num">Con λ</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sin prima de país</th><td class="num">0</td><td class="num">6,73 %</td><td class="num">6,73 %</td><td class="num">6,73 %</td></tr>
+        <tr><th scope="row">Bono peruano menos bono de EE. UU.</th><td class="num">1,97 %</td><td class="num">8,70 %</td><td class="num">8,17 %</td><td class="num">9,36 %</td></tr>
+        <tr><th scope="row">Volatilidad de la bolsa peruana frente a la de EE. UU. (1,934 veces)</th><td class="num">4,67 %</td><td class="num">11,40 %</td><td class="num">10,14 %</td><td class="num">12,96 %</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">Cálculo propio con la hoja de cálculo del caso; no hay solución oficial. El caso da una tercera medida (el <span lang="en">spread</span> por la volatilidad de acciones entre la de bonos) que no se comprobó aquí.</td></tr></tfoot>
+    </table>
+  </div>
+  <div class="note">
+    <p><span class="tag">Lectura</span>Con un crecimiento de 3 %, pagar $400 millones supone un flujo del primer año de $14,9 millones al 6,73 %, de $22,8 millones al 8,70 % y de $33,6 millones al 11,40 %. El EBITDA de Nextel Perú en 2012 fue de −$14,0 millones: el comprador pagó por lo que esperaba, no por lo que había. <cite class="ts">cálculo propio; anexos del caso</cite></p>
+  </div>
+</section>
+
+<!-- ============ 1 · OPCIONES ============ -->
+<section class="block" id="opciones" aria-labelledby="h-opciones">
+  <p class="kicker">Sección 1 · Sesiones 1 a 3</p>
+  <h2 id="h-opciones">Opciones: un derecho que se paga</h2>
+  <p class="intro">Una opción es un boleto. Te da derecho a comprar o a vender algo a un precio ya fijado. Si te conviene, lo usas; si no, lo dejas y solo pierdes lo que costó el boleto.</p>
+
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Apartas unas zapatillas: pagas $5 hoy para tener derecho a comprarlas a $100 dentro de un mes. Si en la tienda suben a $130, usas tu derecho y te ahorras $30. Si bajan a $80, no lo usas y solo perdiste los $5. Eso es un <span lang="en">call</span>.</p>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h4>Derecho, no obligación</h4>
+      <ul>
+        <li>Es un activo que da el derecho, pero no la obligación, de hacer algo. <cite class="ts">S1 19:10–19:19</cite></li>
+        <li><span lang="en">Call</span> = derecho a comprar. <span lang="en">Put</span> = derecho a vender. <cite class="ts">S1 22:34–23:09</cite></li>
+        <li>Quien vende la opción sí queda obligado. <cite class="ts">S1 1:09:08</cite></li>
+        <li>Truco del profesor: «<span lang="en">You call to buy</span>» y «<span lang="en">put on sale</span>». El dibujo del <span lang="en">put</span> «<span lang="en">looks like a P</span>». <cite class="ts">S1 22:50; 23:09; 1:06:01</cite></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Las cuatro piezas</h4>
+      <dl class="kv">
+        <dt>Subyacente</dt><dd>Sobre qué es la opción: una acción, una moneda, petróleo.</dd>
+        <dt><span lang="en">Strike</span> (K)</dt><dd>El precio ya fijado.</dd>
+        <dt>Vencimiento (T)</dt><dd>Hasta cuándo vale. Europea: solo ese día. Americana: cualquier día antes. <cite class="ts">S1 24:29–24:45</cite></dd>
+        <dt>Prima</dt><dd>Lo que pagas hoy por el boleto. <cite class="ts">S1 20:34–27:00</cite></dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h4>Cuánto paga al final</h4>
+      <p class="formula">Call = máx(S<sub>T</sub> − K, 0)</p>
+      <p class="formula">Put = máx(K − S<sub>T</sub>, 0)</p>
+      <p>Ganancia = lo que recibes al final menos la prima. <cite class="ts">S1 45:26–46:51; 1:03:50</cite></p>
+      <p>No es una línea recta: tiene un «si». Si S queda arriba de K, compro; si no, nada. Eso pone un piso a la pérdida. <cite class="ts">S1 48:01–48:05; 49:28</cite></p>
+    </div>
+  </div>
+
+  <div class="figs">
+    <figure class="fig">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Ganancia de un call comprado: pérdida fija igual a la prima hasta el strike K y después sube sin límite">
+        <line class="ax" x1="20" y1="100" x2="228" y2="100"/><line class="ax" x1="20" y1="12" x2="20" y2="140"/><line class="ax" x1="120" y1="96" x2="120" y2="104"/>
+        <polyline class="ln" points="20,118 120,118 212,26"/>
+        <text x="120" y="90" text-anchor="middle">K</text><text x="26" y="136">−prima</text><text x="228" y="90" text-anchor="end">precio final</text><text x="26" y="22">ganancia</text>
+      </svg>
+      <p><b><span lang="en">Call</span> comprado.</b> Pierdes como mucho la prima. Ganas cuando el precio pasa de K más la prima.</p>
+    </figure>
+    <figure class="fig">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Ganancia de un put comprado: sube cuando el precio baja del strike K y pierde solo la prima cuando el precio sube">
+        <line class="ax" x1="20" y1="100" x2="228" y2="100"/><line class="ax" x1="20" y1="12" x2="20" y2="140"/><line class="ax" x1="120" y1="96" x2="120" y2="104"/>
+        <polyline class="ln" points="28,26 120,118 228,118"/>
+        <text x="120" y="90" text-anchor="middle">K</text><text x="228" y="136" text-anchor="end">−prima</text><text x="228" y="90" text-anchor="end">precio final</text><text x="48" y="22">ganancia</text>
+      </svg>
+      <p><b><span lang="en">Put</span> comprado.</b> Ganas cuando el precio cae por debajo de K menos la prima. Es un seguro contra la caída.</p>
+    </figure>
+    <figure class="fig">
+      <svg viewBox="0 0 240 150" role="img" aria-label="Ganancia de un forward comprado: línea recta que gana cuando el precio termina arriba del precio pactado F y pierde cuando termina abajo">
+        <line class="ax" x1="20" y1="100" x2="228" y2="100"/><line class="ax" x1="20" y1="12" x2="20" y2="140"/><line class="ax" x1="120" y1="96" x2="120" y2="104"/>
+        <polyline class="ln" points="74,146 208,12"/>
+        <text x="127" y="117">F</text><text x="228" y="90" text-anchor="end">precio final</text><text x="26" y="22">ganancia</text>
+      </svg>
+      <p><b><span lang="en">Forward</span> comprado.</b> Línea recta: ganas arriba del precio pactado F y pierdes abajo. No hay piso.</p>
+    </figure>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Lotus: la misma plata en acciones o en opciones<small>18 de enero de 1994. Acción a $55; <span lang="en">call</span> de febrero con <span lang="en">strike</span> 55 a $2,875. Cada contrato es por 100 acciones.</small></caption>
+      <thead><tr><th scope="col">Con $5.500</th><th scope="col">Compras</th><th scope="col" class="num">Si sube a $75</th><th scope="col" class="num">Si baja a $50</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">En acciones</th><td>100 acciones</td><td class="num">+$2.000 (+36 %)</td><td class="num">−$500 (−9 %)</td></tr>
+        <tr><th scope="row">En <span lang="en">calls</span></th><td>19 contratos por $5.462,50</td><td class="num">+$32.537,50 (+596 %)</td><td class="num">−$5.462,50 (−100 %)</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">Precios del anexo 1 del caso Keller; las ganancias son cálculo propio. El <span lang="en">call</span> empieza a ganar en 55 + 2,875 = 57,875.</td></tr></tfoot>
+    </table>
+  </div>
+  <div class="note">
+    <p><span class="tag">Apalancamiento</span>Con la misma plata compras muchas más opciones que acciones, y la pendiente es mayor: «<span lang="en">this is called the leverage effect</span>». La prima no cambia la pendiente; la cambia la cantidad. <cite class="ts">S1 51:39–53:53; 55:54</cite></p>
+  </div>
+
+  <h3>Forward: el primo que obliga</h3>
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Encargas una pizza para el viernes al precio de hoy. No pagas nada por adelantado, pero los dos quedan obligados: tú a comprarla y la pizzería a entregarla, cueste lo que cueste ese día.</p>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption><span lang="en">Forward</span> frente a opción</caption>
+      <thead><tr><th scope="col">Pregunta</th><th scope="col"><span lang="en">Forward</span></th><th scope="col">Opción</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">¿Qué es?</th><td>Una obligación para los dos lados. <cite class="ts">S2 11:05</cite></td><td>Un derecho para quien compra; una obligación para quien vende. <cite class="ts">S1 1:09:08</cite></td></tr>
+        <tr><th scope="row">¿Cuánto cuesta hoy?</th><td>Normalmente nada: la prima es cero. <cite class="ts">S2 17:12</cite></td><td>Una prima. <cite class="ts">S1 45:47</cite></td></tr>
+        <tr><th scope="row">¿Cómo paga?</th><td>En línea recta: ganas y pierdes igual. <cite class="ts">S1 16:41</cite></td><td>Con quiebre en K: la pérdida tiene piso. <cite class="ts">S1 17:13</cite></td></tr>
+        <tr><th scope="row">¿Con quién?</th><td>Con un banco, fuera de bolsa: la otra parte puede no pagar. El futuro reduce ese riesgo. <cite class="ts">S2 16:48; 26:25–26:46</cite></td><td>En bolsa o con un banco. <cite class="ts">S1 26:15</cite></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Libia contra Goldman: creyó comprar acciones y compró una apuesta</h3>
+  <div class="cols wide">
+    <div class="card">
+      <h4>Qué pasó</h4>
+      <ul>
+        <li>El fondo soberano de Libia quería imitar a otros fondos árabes: comprar muchas acciones de empresas baratas para tener voto. <cite class="ts">S2 07:19–08:31</cite></li>
+        <li>Pagó $100 millones por un paquete sobre 11,2 millones de acciones de Citigroup: un <span lang="en">forward</span> y un <span lang="en">put</span>, los dos a $26,64 y a tres años. <cite class="ts">S2 14:23; 19:19–20:26</cite></li>
+        <li><span lang="en">Forward</span> + <span lang="en">put</span> = <span lang="en">call</span>: «<span lang="en">The position was a call, so the protection was not there</span>». <cite class="ts">S2 00:48; 33:54–35:01</cite></li>
+        <li>Se liquidaba en efectivo: nunca tendría acciones ni votos. <cite class="ts">S2 48:49–49:07</cite></li>
+        <li>Citigroup no se recuperó y Libia lo perdió todo. El tribunal le dio la razón a Goldman. <cite class="ts">S2 01:41; 44:50</cite></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Paridad <span lang="en">put-call</span>: dos paquetes iguales valen lo mismo</h4>
+      <p class="formula">Acción + Put = Bono + Call</p>
+      <ul>
+        <li>Son precios de hoy, y vale para opciones europeas sin dividendos. <cite class="ts">S2 58:38–59:54</cite></li>
+        <li>«<span lang="en">Why are they going to have a different price if it's the same?</span>» <cite class="ts">S2 1:04:02</cite></li>
+        <li>Los cuatro usos de los derivados: especular, cubrirse, fabricar activos sintéticos y arbitrar. <cite class="ts">S2 1:06:07</cite></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Dos combos del menú que traen exactamente la misma comida deben costar lo mismo. Si uno fuera más barato, todos comprarían ese y venderían el otro, hasta que los precios se igualen. Eso es arbitraje.</p>
+  </div>
+
+  <h3>Ponerle precio a una opción: el árbol binomial</h3>
+  <ol class="steps" aria-label="Pasos del árbol binomial">
+    <li><b>Dos futuros</b>La acción solo puede subir o bajar un paso. <cite class="ts">S3 04:44–05:54</cite></li>
+    <li><b>Copia la opción</b>Arma una cartera de Δ acciones y un préstamo que pague lo mismo que la opción en los dos casos. <cite class="ts">S3 16:32</cite></li>
+    <li><b>Precio = costo de la copia</b>C<sub>0</sub> = Δ · S<sub>0</sub> + valor presente del préstamo. <cite class="ts">S3 17:41–18:10</cite></li>
+    <li><b>El atajo</b>Calcula la probabilidad neutral al riesgo p y descuenta a la tasa sin riesgo. <cite class="ts">S3 27:01–30:04</cite></li>
+    <li><b>Varios pasos</b>Se resuelve desde el final hacia atrás. <cite class="ts">S3 42:45</cite></li>
+  </ol>
+  <div class="cols wide">
+    <div class="card">
+      <h4>Ejemplo de clase, con un paso</h4>
+      <p>Acción a 26 que puede ir a 28 o a 24. <span lang="en">Call</span> con <span lang="en">strike</span> 26: paga 2 o paga 0. <cite class="ts">S3 10:39–11:30</cite></p>
+      <p class="formula">Δ = (2 − 0) / (28 − 24) = 0,5</p>
+      <p class="formula">p = (26,78 − 24) / 4 = 0,695</p>
+      <p class="formula">C<sub>0</sub> = 0,695 × 2 / 1,03 = 1,35</p>
+      <p>La tasa de 3 % viene de los apuntes del alumno; en clase no se dijo. <cite class="ts">cálculo propio</cite></p>
+    </div>
+    <div class="card">
+      <h4>Lo que hay que recordar</h4>
+      <ul>
+        <li>El precio no depende de qué tan miedoso sea cada inversionista: «<span lang="en">this price is independent of risk preferences</span>». <cite class="ts">S3 24:04</cite></li>
+        <li>Se descuenta con la tasa sin riesgo; no hace falta WACC. <cite class="ts">S3 24:58</cite></li>
+        <li>p no es la probabilidad real ni es 0,5: sale de los datos. <cite class="ts">S3 39:16</cite></li>
+        <li>u = e<sup>σ</sup> y d = 1/u. La volatilidad σ se calcula con rendimientos, no con precios. <cite class="ts">S3 35:27–35:42; 48:29–48:49</cite></li>
+        <li>Los dividendos bajan el valor del <span lang="en">call</span>. <cite class="ts">S3 1:03:20–1:03:36</cite></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <p><span class="tag">Libia, con el árbol</span>Con σ = 0,3682 y un paso por año, el <span lang="en">call</span> sobre 11,2 millones de acciones vale unos $88 millones sin dividendos: un sobreprecio de 12 %, normal fuera de bolsa (10 a 20 %). Con dividendos baja a unos $43 millones. Libia pagó $100 millones. <cite class="ts">S3 47:37–48:11; 56:36–56:55; 58:41–59:13; 1:09:23</cite></p>
+  </div>
+  <div class="note warn">
+    <p><span class="tag">Error típico</span>Confundir <span lang="en">call</span> con <span lang="en">put</span>, o el dibujo de valor al vencimiento con el de ganancia. El primero no resta la prima; el segundo sí. <cite class="ts">S1 23:16; 31:13–33:48</cite></p>
+  </div>
+</section>
+
+<!-- ============ 2 · GESTIÓN DE RIESGOS ============ -->
+<section class="block" id="riesgo" aria-labelledby="h-riesgo">
+  <p class="kicker">Sección 2 · Sesiones 4 a 7</p>
+  <h2 id="h-riesgo">Gestión de riesgos: depender menos de lo que no controlas</h2>
+  <p class="intro">Riesgo es que algo que no controlas (el euro, el petróleo, el yen) mueva tu plata. Gestionarlo no es adivinar hacia dónde va: es armar las cosas para que te afecte menos.</p>
+
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Un sube y baja. Si de un lado hay un peso que te sube y te baja, pones del otro lado un peso igual y queda quieto. Eso es cubrirse.</p>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Qué herramienta para qué problema</caption>
+      <thead><tr><th scope="col">Problema</th><th scope="col">Herramienta</th><th scope="col">Caso</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Plazo corto y cantidad segura</th><td><span lang="en">Forward</span> o futuro: fija el precio, sin prima. <cite class="ts">S4 41:49–42:34</cite> <cite class="ts">S5 46:19</cite></td><td>AIFS</td></tr>
+        <tr><th scope="row">Cantidad incierta</th><td>Opción: si no la necesitas, no la usas. <cite class="ts">S4 1:11:46</cite></td><td>AIFS</td></tr>
+        <tr><th scope="row">No existe el contrato exacto</th><td>Futuro de un pariente, con el ratio de cobertura de la regresión. <cite class="ts">S5 42:47; 1:10:55</cite></td><td>JetBlue</td></tr>
+        <tr><th scope="row">Exposición de muchos años</th><td>Deuda en esa moneda o <span lang="en">swap</span>. <cite class="ts">S6 07:43; 42:34</cite></td><td>Disney</td></tr>
+        <tr><th scope="row">Riesgo de competencia</th><td>Decisiones del negocio: dónde producir, en qué moneda deber, qué precio poner. <cite class="ts">S7 1:10:59</cite></td><td>General Motors</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>AIFS · La exposición es la pendiente</h3>
+  <div class="cols wide">
+    <div class="card">
+      <h4>Qué es exposición</h4>
+      <ul>
+        <li>AIFS cobra en dólares a estudiantes de EE. UU. y paga en euros sus programas en Europa: 25.000 estudiantes por €1.000 son €25 millones. <cite class="ts">S4 31:11–31:17</cite></li>
+        <li>«<span lang="en">The slope of your cash flow. That's the definition of exposure.</span>» <cite class="ts">S4 38:30</cite></li>
+        <li>Cada centavo que sube el euro le cuesta $250.000. Está corta en euros. <cite class="ts">S4 34:58</cite> <cite class="ts">cálculo propio</cite></li>
+        <li>Cubrirse es «<span lang="en">add a cash flow with the opposite sign</span>». <cite class="ts">S4 39:39</cite></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Forward u opción</h4>
+      <ul>
+        <li>El <span lang="en">forward</span> fija el precio: «<span lang="en">with a forward, I kill all the exposure</span>». Y no tiene prima. <cite class="ts">S4 41:49–42:34</cite></li>
+        <li>La opción deja la exposición buena (pagar menos si el euro baja) y quita la mala. La prima es un costo fijo. <cite class="ts">S4 46:29–46:44</cite></li>
+        <li>No todo se arregla con derivados: subir el precio si la demanda lo aguanta, cobrar en euros o tener ingresos y costos en la misma moneda (cobertura natural). <cite class="ts">S4 18:17–18:49; 26:58; 29:43</cite></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="figs">
+    <figure class="fig">
+      <svg viewBox="0 0 240 160" role="img" aria-label="Costo en dólares sin cobertura: sube en línea recta cuando el euro se encarece">
+        <line class="ax" x1="20" y1="135" x2="228" y2="135"/><line class="ax" x1="20" y1="12" x2="20" y2="135"/><line class="ax" x1="122" y1="131" x2="122" y2="139"/>
+        <polyline class="ln" points="30,120 215,30"/>
+        <text x="122" y="152" text-anchor="middle">1,22</text><text x="228" y="152" text-anchor="end">dólares por euro</text><text x="26" y="22">costo</text>
+      </svg>
+      <p><b>Sin cobertura.</b> El costo sube con el euro: pendiente de 25 millones.</p>
+    </figure>
+    <figure class="fig">
+      <svg viewBox="0 0 240 160" role="img" aria-label="Costo en dólares con forward al cien por ciento: línea horizontal, no depende del tipo de cambio">
+        <line class="ax" x1="20" y1="135" x2="228" y2="135"/><line class="ax" x1="20" y1="12" x2="20" y2="135"/><line class="ax" x1="122" y1="131" x2="122" y2="139"/>
+        <polyline class="ln" points="30,75 215,75"/>
+        <text x="122" y="152" text-anchor="middle">1,22</text><text x="228" y="152" text-anchor="end">dólares por euro</text><text x="26" y="22">costo</text>
+      </svg>
+      <p><b><span lang="en">Forward</span> al 100 %.</b> El costo queda fijo: pendiente cero.</p>
+    </figure>
+    <figure class="fig">
+      <svg viewBox="0 0 240 160" role="img" aria-label="Costo en dólares con opciones: sube hasta el strike de 1,22 y después queda plano, un poco más arriba por la prima">
+        <line class="ax" x1="20" y1="135" x2="228" y2="135"/><line class="ax" x1="20" y1="12" x2="20" y2="135"/><line class="ax" x1="122" y1="131" x2="122" y2="139"/>
+        <polyline class="ln" points="30,112 122,67 215,67"/>
+        <text x="122" y="152" text-anchor="middle">1,22</text><text x="228" y="152" text-anchor="end">dólares por euro</text><text x="26" y="22">costo</text>
+      </svg>
+      <p><b>Opciones al 100 %.</b> Techo al costo, más la prima. Si el euro baja, pagas menos.</p>
+    </figure>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Costo de AIFS con 25.000 estudiantes, en millones de dólares<small>Tres escenarios del caso para el tipo de cambio, en dólares por euro.</small></caption>
+      <thead><tr><th scope="col">Estrategia</th><th scope="col" class="num">Dólar fuerte 1,01</th><th scope="col" class="num">Estable 1,22</th><th scope="col" class="num">Dólar débil 1,48</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sin cobertura</th><td class="num">25,25</td><td class="num">30,50</td><td class="num">37,00</td></tr>
+        <tr><th scope="row"><span lang="en">Forward</span> al 100 % a 1,22</th><td class="num">30,50</td><td class="num">30,50</td><td class="num">30,50</td></tr>
+        <tr><th scope="row">Opciones al 100 % (<span lang="en">strike</span> 1,22)</th><td class="num">26,78</td><td class="num">32,03</td><td class="num">32,03</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">Cálculo propio con los datos del caso: la prima de la opción es 5 % del valor en dólares (1,525 millones).</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="card">
+    <h4>El otro riesgo: cuántos estudiantes vienen</h4>
+    <ul>
+      <li>Vienen 30.000 y cubriste 25.000 con <span lang="en">forwards</span>: quedas expuesto por los 5.000 que faltan. <cite class="ts">S4 52:07–52:15</cite></li>
+      <li>Vienen 10.000 y cubriste 25.000: te sobran €15 millones comprados a precio fijo. «<span lang="en">So I'm more exposed than before.</span>» <cite class="ts">S4 1:04:26–1:05:16</cite></li>
+      <li>Con opciones al 100 % no pasa: las pendientes que quedan son 15 y 10, y las dos juegan a favor. <cite class="ts">S4 1:05:47–1:06:55</cite></li>
+      <li>Regla: diseña para sobrevivir el peor caso. Si lo peor es poco volumen, opciones; si es mucho volumen, <span lang="en">forward</span>. <cite class="ts">S4 1:09:38–1:12:57</cite></li>
+      <li>En la práctica se cubre menos del 100 %. Dejar todo abierto «<span lang="en">is speculation</span>». <cite class="ts">S4 43:55; 1:11:02</cite></li>
+    </ul>
+  </div>
+
+  <h3>JetBlue · Por qué cubrirse y con qué</h3>
+  <div class="cols wide">
+    <div class="card">
+      <h4>¿Por qué cubrirse?</h4>
+      <ul>
+        <li>Un <span lang="en">forward</span> vale cero el día que lo firmas. <cite class="ts">S5 15:27</cite></li>
+        <li>Es un seguro, como el de incendio de una casa. Se juzga antes de saber qué pasó: «<span lang="en">ex ante exercise, not an ex post</span>». <cite class="ts">S5 06:48–08:54</cite></li>
+        <li>Crea valor por tres canales: hay caja para invertir, se evitan los costos de estar en apuros y se pagan menos impuestos si la tabla es progresiva. <cite class="ts">S5 17:03–20:27</cite></li>
+        <li>Además, quien se cubre es menos riesgoso y consigue deuda más barata. <cite class="ts">S5 22:22</cite></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Riesgo de base</h4>
+      <ul>
+        <li>JetBlue no se cubre con combustible de avión, sino con un pariente: petróleo WTI, Brent o <span lang="en">heating oil</span>. Para el profesor, es el corazón del caso. <cite class="ts">S5 42:19</cite></li>
+        <li>«<span lang="en">If you use another underlying asset, you are never going to eliminate risk.</span>» <cite class="ts">S5 42:47</cite></li>
+        <li>Un futuro es un <span lang="en">forward</span> con dos diferencias: está estandarizado y se paga cada día, no al final. <cite class="ts">S5 55:39–55:47</cite></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note ok">
+    <p><span class="tag">En simple</span>No venden paraguas de tu talla, así que compras el más parecido. Te cubre casi todo, pero algo te mojas. Lo que te mojas es el riesgo de base.</p>
+  </div>
+  <ol class="steps" aria-label="Cómo se calcula cuántos futuros comprar">
+    <li><b>Usa cambios</b>Cambios de precio del combustible y del futuro, no niveles. <cite class="ts">S5 1:13:26–1:14:12</cite></li>
+    <li><b>Corre la regresión</b>La pendiente es el ratio de cobertura. <cite class="ts">S5 1:10:55–1:11:22</cite></li>
+    <li><b>Mira el R²</b>WTI 85 %, Brent 89 %, <span lang="en">heating oil</span> 95 %. <cite class="ts">S5 1:16:46–1:17:10</cite></li>
+    <li><b>Cuenta contratos</b>β por la cantidad a cubrir, entre el tamaño del contrato.</li>
+  </ol>
+  <div class="note">
+    <p><span class="tag">Números</span>JetBlue eligió <span lang="en">heating oil</span>, el de mayor R². Para 20 millones de galones al mes y contratos de 42.000 galones, con β = 1 serían 476 contratos; la β de la regresión ajusta ese número. <cite class="ts">S5 1:18:32–1:20:46</cite> <cite class="ts">preguntas del caso; cálculo propio</cite></p>
+  </div>
+
+  <h3>Disney · Exposición de muchos años: deuda y <span lang="en">swap</span></h3>
+  <div class="cols wide">
+    <div class="card">
+      <h4>El problema y la salida</h4>
+      <ul>
+        <li>Disney recibe regalías en yenes durante muchos años: es una exposición de largo plazo. <cite class="ts">S6 04:31</cite></li>
+        <li>Los <span lang="en">forwards</span> largos son caros: el costo escondido crece con el plazo. <cite class="ts">S6 11:30</cite></li>
+        <li>Salida: deber en yenes. Los intereses en yenes se pagan con las regalías en yenes: «<span lang="en">kill two birds with the same stone</span>». <cite class="ts">S6 07:43</cite></li>
+        <li>«<span lang="en">A swap is a bundle of forwards.</span>» Existe porque los mercados no son perfectos: algunas empresas no entran a algunos mercados. <cite class="ts">S6 28:53; 42:34</cite></li>
+      </ul>
+    </div>
+    <div class="tbl" style="margin:0">
+      <table style="min-width:0">
+        <caption>Cuánto le cuesta a cada uno pedir prestado<small>ECU: la moneda canasta europea anterior al euro.</small></caption>
+        <thead><tr><th scope="col">Quién</th><th scope="col" class="num">En yenes</th><th scope="col" class="num">En ECU</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Disney</th><td class="num">7,75 %</td><td class="num">9,47 %</td></tr>
+          <tr><th scope="row">Empresa francesa</th><td class="num">6,83 %</td><td class="num">9,37 %</td></tr>
+          <tr><th scope="row">Desventaja de Disney</th><td class="num">0,92</td><td class="num">0,10</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3"><cite class="ts">S6 46:26–48:19</cite></td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+  <div class="note">
+    <p><span class="tag">Resultado</span>Disney paga más en las dos monedas, pero en ECU casi empata. Entonces Disney pide en ECU, la francesa pide en yenes y se cambian los pagos. Disney termina pagando 7,01 % en yenes en vez de 7,75 %; la francesa, 9,35 % en vez de 9,37 %. <cite class="ts">S6 54:15; 1:04:18–1:04:32</cite></p>
+  </div>
+
+  <h3>General Motors · El riesgo que no aparece en las facturas</h3>
+  <div class="tbl">
+    <table>
+      <caption>Tres exposiciones al tipo de cambio</caption>
+      <thead><tr><th scope="col">Tipo</th><th scope="col">Qué es</th><th scope="col" class="num">Empresas que la cubren</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Transaccional</th><td>Cobros y pagos ya pactados en otra moneda.</td><td class="num">≈ 70 %</td></tr>
+        <tr><th scope="row">Competitiva</th><td>Tu rival tiene costos en otra moneda y puede bajar precios.</td><td class="num">≈ 10 %</td></tr>
+        <tr><th scope="row">De traducción</th><td>Pasar a tu moneda los estados de una filial. Es contable, no económica.</td><td class="num">≈ 20 %</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Exposición económica = transaccional + competitiva = cuánto cambia el valor de la empresa cuando cambia el precio del activo. <cite class="ts">S7 04:03–05:52; 08:36–09:43</cite></td></tr></tfoot>
+    </table>
+  </div>
+  <div class="note">
+    <p><span class="tag">Ejemplo del profesor</span>Un peluquero en Chile cobra y gasta todo en pesos. Parece que el tipo de cambio no le importa. Pero si golpea las exportaciones del país, hay menos ingreso y menos cortes de pelo. <cite class="ts">S7 18:51–19:47</cite></p>
+  </div>
+  <ol class="steps" aria-label="La cadena de GM cuando el yen cae 20 %">
+    <li><b>Costos</b>30 % de los costos japoneses está en yenes: 20 % × 30 % = 6 % menos. <cite class="ts">S7 30:32</cite></li>
+    <li><b>Precio</b>Pasan 30 % del ahorro al cliente: precio 1,8 % más bajo. <cite class="ts">S7 31:31</cite></li>
+    <li><b>Ventas</b>Elasticidad 2: venden 3,6 % más sobre 4,1 millones de autos, o sea 147.600. <cite class="ts">S7 32:13–32:39</cite></li>
+    <li><b>Golpe a GM</b>Un tercio sale de GM: 49.200 autos a $6.000 de margen son $295 millones al año. <cite class="ts">S7 33:02–35:38</cite></li>
+    <li><b>Valor</b>Como perpetuidad al 20 %: cerca de $1.480 millones. <cite class="ts">S7 36:17</cite> <cite class="ts">cálculo propio</cite></li>
+  </ol>
+  <div class="card">
+    <h4>Lo que hay que recordar</h4>
+    <ul>
+      <li>La exposición se mide en unidades del activo (yenes), no en dólares. <cite class="ts">S7 42:26–44:14</cite></li>
+      <li>GM gana cuando el yen se fortalece: está «<span lang="en">long yen</span>» aunque venda en dólares. <cite class="ts">S7 55:34–55:38</cite></li>
+      <li>Si la exposición sale de una regresión del precio de la acción, ya es la total: no se le suma la transaccional. <cite class="ts">S7 1:02:03–1:02:38</cite></li>
+      <li>Política de GM: <span lang="en">forwards</span> hasta 6 meses, opciones de 7 a 12 y solo lo transaccional. <cite class="ts">S7 38:34–39:00</cite></li>
+      <li>Respuestas de largo plazo: producir en Japón, deber en yenes o bajar el precio. <cite class="ts">S7 1:10:59</cite></li>
+    </ul>
+  </div>
+  <div class="note warn">
+    <p><span class="tag">Error típico</span>No escribir qué es S. Si S es yenes por dólar, una caída del yen es S subiendo. Con la definición contraria, quien estaba largo queda corto. <cite class="ts">S7 45:21; 56:05</cite></p>
+  </div>
+</section>
+
+<!-- ============ 3 · VALORACIÓN ============ -->
+<section class="block" id="valoracion" aria-labelledby="h-valoracion">
+  <p class="kicker">Sección 3 · Sesiones 8 a 10</p>
+  <h2 id="h-valoracion">Valoración entre países: moneda, tasa y riesgo</h2>
+  <p class="intro">Valorar es traer a hoy la plata que un proyecto dará en el futuro. Cuando el proyecto está en otro país hay tres preguntas: en qué moneda, con qué tasa y dónde se pone el riesgo del país.</p>
+
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Puedes medir una mesa en centímetros o en pulgadas: la mesa es la misma. Lo que no puedes es mezclar. Flujos en pesos con una tasa en euros es medir el largo en centímetros y el ancho en pulgadas.</p>
+  </div>
+
+  <h3>Groupe Ariel · Dos rutas, un mismo valor</h3>
+  <div class="cols wide">
+    <div class="card">
+      <h4>Tres preguntas antes de empezar</h4>
+      <ol>
+        <li>¿Qué moneda les importa a los dueños? En Ariel, el euro. <cite class="ts">S8 06:27</cite></li>
+        <li>¿Los mercados de los dos países están integrados? <cite class="ts">S8 19:48</cite></li>
+        <li>¿El riesgo del tipo de cambio se puede diversificar? <cite class="ts">S8 54:05–54:31</cite></li>
+      </ol>
+      <p>Las repitió al cerrar la clase. <cite class="ts">S8 1:05:38</cite></p>
+    </div>
+    <div class="card">
+      <h4>La regla</h4>
+      <ul>
+        <li>«<span lang="en">They need to talk. The numerator with the denominator.</span>» Flujos en pesos, tasa en pesos; flujos en euros, tasa en euros. <cite class="ts">S8 10:29</cite></li>
+        <li>La tasa mide el riesgo del flujo, no el del país. <cite class="ts">S8 12:00</cite></li>
+        <li>Hay dos rutas y se elige la más fácil: «<span lang="en">choose your poison</span>». <cite class="ts">S8 15:19</cite></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>El proyecto de Ariel en México, por las dos rutas</caption>
+      <thead><tr><th scope="col">Paso</th><th scope="col">Ruta en pesos</th><th scope="col">Ruta en euros</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Flujos</th><td>Se dejan en pesos.</td><td>Cada flujo se pasa a euros con el tipo de cambio futuro.</td></tr>
+        <tr><th scope="row">Tasa</th><td>En pesos: 1,08 × 1,07 ÷ 1,03 − 1 = 12,19 %.</td><td>En euros: 8 %.</td></tr>
+        <tr><th scope="row">Cierre</th><td>El valor en pesos se pasa a euros al tipo de hoy: 15,99.</td><td>El valor ya está en euros.</td></tr>
+        <tr class="pick"><th scope="row">Resultado</th><td>1.478.999 pesos ÷ 15,99 = €92.495</td><td>€92.495: «<span lang="en">exactly the same</span>»</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Tasa de 8 % en euros, spot de 15,99 y resultado dichos en clase. La inflación de 7 % en México es del caso; la de 3 % en Francia y el valor en pesos, de la tarea del grupo. <cite class="ts">S8 40:26–44:54</cite></td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>Las tres paridades que hacen que las dos rutas coincidan<small>S = pesos por euro.</small></caption>
+      <thead><tr><th scope="col">Paridad</th><th scope="col">En simple</th><th scope="col">Fórmula</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Poder de compra (PPP relativa)</th><td>La moneda del país con más inflación pierde valor en esa proporción. <cite class="ts">S8 25:08</cite></td><td>S<sub>1</sub>/S<sub>0</sub> = (1 + π<sub>MX</sub>) / (1 + π<sub>FR</sub>)</td></tr>
+        <tr><th scope="row">Fisher</th><td>La tasa de interés ya trae la inflación adentro; el rendimiento real es igual en los dos países. <cite class="ts">S8 26:53; 40:47</cite></td><td>1 + i = (1 + r) × (1 + π)</td></tr>
+        <tr><th scope="row">Paridad cubierta de intereses</th><td>El <span lang="en">forward</span> sale de las tasas de los dos países; si no, habría plata gratis. Para el profesor, la más relevante de las tres. <cite class="ts">S8 29:01; 34:57</cite></td><td>F = S<sub>0</sub> × (1 + i<sub>MX</sub>) / (1 + i<sub>EU</sub>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols wide">
+    <div class="card">
+      <h4>El <span lang="en">forward</span> como certeza</h4>
+      <ul>
+        <li>Con cotizaciones de <span lang="en">forward</span> del banco, los flujos en euros ya no tienen riesgo de moneda. <cite class="ts">S8 57:50</cite></li>
+        <li>Pero «<span lang="en">if you don't plan to hedge, you cannot use it</span>»: ese es el valor del proyecto cubierto. <cite class="ts">S8 1:04:37</cite></li>
+        <li>Las paridades valen si los mercados están integrados. <cite class="ts">S8 43:00; 48:04</cite></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Si las paridades no se cumplen</h4>
+      <p>El valor cambia mucho. Con inflación mexicana de 3 % en vez de 7 %, el valor sube a €110.728. Con un pronóstico de depreciación real del peso, baja a €20.981.</p>
+      <p><cite class="ts">tarea del grupo, sin calificar</cite></p>
+    </div>
+  </div>
+
+  <h3>AES · Dónde va el riesgo del país</h3>
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Si ya le bajaste la nota a un trabajo por entregarlo tarde, no se la vuelves a bajar por lo mismo. Con el riesgo pasa igual: o lo restas de los flujos o lo sumas a la tasa.</p>
+  </div>
+  <div class="cols wide">
+    <div class="card">
+      <h4>La regla de oro</h4>
+      <ul>
+        <li>El riesgo va en el flujo o en la tasa: «<span lang="en">Not both</span>». En los dos lados castigas dos veces; en ninguno, lo ignoras. <cite class="ts">S9 30:27–30:36</cite></li>
+        <li>«<span lang="en">The important thing… is that you can choose.</span>» <cite class="ts">S9 30:36</cite></li>
+        <li>Decidir si invertir y decidir cómo pagar la inversión son dos preguntas distintas. <cite class="ts">S9 20:45</cite></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>El método viejo y su trampa</h4>
+      <ul>
+        <li>AES descontaba todos los dividendos al 12 %, en cualquier país. <cite class="ts">S9 08:22</cite></li>
+        <li>Deuda escondida: una planta de 100 financiada mitad con deuda en tres pisos (proyecto, filial, matriz) lleva 50 + 25 + 12,5 = 87,5 de deuda. <cite class="ts">S9 15:23–17:40</cite></li>
+        <li>Por eso el profesor lo llama una apuesta apalancada. <cite class="ts">S9 17:40</cite></li>
+      </ul>
+    </div>
+  </div>
+
+  <ol class="steps" aria-label="El método nuevo de AES para el costo de capital">
+    <li><b>Beta del negocio</b>Beta sin deuda de cada línea de negocio.</li>
+    <li><b>Ponle la deuda</b>β<sub>L</sub> = β<sub>U</sub> ÷ (E/V). <cite class="ts">S9 41:31</cite></li>
+    <li><b>Capital propio</b>r<sub>E</sub> = r<sub>f</sub> + β<sub>L</sub> × prima de mercado + <span lang="en">spread</span> soberano. <cite class="ts">S9 42:14</cite></li>
+    <li><b>Deuda</b>r<sub>D</sub> = r<sub>f</sub> + <span lang="en">spread</span> de impago + <span lang="en">spread</span> soberano. <cite class="ts">S9 44:39–45:28</cite></li>
+    <li><b>WACC y ajuste</b>Siete categorías de riesgo, de 0 a 3 cada una, que suben la tasa. <cite class="ts">S9 51:54</cite></li>
+  </ol>
+  <div class="note">
+    <p><span class="tag">Resultado</span>Para la planta de Pakistán el <span lang="en">spread</span> soberano es 9,9 % y el WACC sale en 23,1 %. La misma planta en EE. UU.: 9,6 %. <cite class="ts">S9 51:18; 53:39–53:43; 1:06:47</cite></p>
+  </div>
+  <div class="card">
+    <h4>Las críticas del profesor</h4>
+    <ul>
+      <li>El <span lang="en">spread</span> soberano es un cajón donde entra de todo, y se suma entero, sin un coeficiente que diga cuánto le pega a este proyecto. <cite class="ts">S9 55:02; 58:40–59:12</cite></li>
+      <li>Así se cuentan dos veces riesgos como el de moneda o el de regulación. <cite class="ts">S9 1:00:01</cite></li>
+      <li>Recomendación: llevar al flujo todos los riesgos que se pueda, porque el flujo se controla. <cite class="ts">S9 1:05:59</cite></li>
+      <li>Prueba de cordura: al 9,6 % y cobrando solo los primeros 6 de 20 años, el proyecto vale más que al 23,1 %. Esa tasa castiga más que perder la planta. <cite class="ts">S9 1:07:00–1:08:01</cite></li>
+      <li>«<span lang="en">There is a wrong answer</span>»: contar el mismo riesgo dos veces. <cite class="ts">S9 1:10:03</cite></li>
+    </ul>
+  </div>
+
+  <h3>Dow y PBB · Pujar por una empresa</h3>
+  <div class="note warn">
+    <p><span class="tag">Sin grabación</span>La sesión 10 no se grabó. Lo que sigue sale del caso y de la tarea del grupo, sin calificar: no son palabras del profesor.</p>
+  </div>
+  <div class="card">
+    <ul>
+      <li>Dow compite en una subasta a sobre cerrado por el 51 % de PBB, en Argentina; el mínimo es de $150 millones.</li>
+      <li>El proyecto tiene tres etapas y cada una se valora por separado.</li>
+      <li>El grupo usó una tasa de 14 % (9 % más unos 5 puntos por país) y llegó a un rango de puja de $267 a $660 millones.</li>
+      <li>Idea que sí dijo el profesor en otra clase: la valoración es el techo de la puja, no la puja. <cite class="ts">S13 04:44–05:57</cite></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 4 · OPCIONES REALES ============ -->
+<section class="block" id="reales" aria-labelledby="h-reales">
+  <p class="kicker">Sección 4 · Sesiones 11 a 14</p>
+  <h2 id="h-reales">Opciones reales: pagar poco hoy para decidir mañana</h2>
+  <p class="intro">Una opción real es la misma opción de la sección 1, pero sobre un proyecto. Gastas poco hoy para tener derecho a invertir mucho después, cuando ya sepas más.</p>
+
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Pagas la inscripción a una prueba de fútbol. Es barata. Cuando sepas si quedaste en el equipo, decides si compras los botines caros. La inscripción es la prima; los botines, el <span lang="en">strike</span>; el resultado de la prueba, la información que llega.</p>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <caption>El mapa: cada pieza del proyecto es una pieza de la opción</caption>
+      <thead><tr><th scope="col">Pieza</th><th scope="col">AquaBounty (salmón)</th><th scope="col">Antamina (mina)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Subyacente (S<sub>0</sub>)</th><td>Valor hoy de los flujos de vender el salmón, al 14 %. <cite class="ts">S12 14:12; 42:07</cite></td><td>La mina, no el cobre. <cite class="ts">S13 14:15–16:10</cite></td></tr>
+        <tr><th scope="row"><span lang="en">Strike</span> (K)</th><td>Costos de comercialización: 26. <cite class="ts">S12 37:17; 51:17</cite></td><td>Lo que hay que invertir para explotarla. <cite class="ts">S13 1:05:13</cite></td></tr>
+        <tr><th scope="row">Vencimiento (T)</th><td>3 años: cuando decide la FDA. <cite class="ts">S12 39:03; 50:43</cite></td><td>2 años: lo que tarda en saberse qué hay. <cite class="ts">S13 19:44</cite></td></tr>
+        <tr><th scope="row">Volatilidad (σ)</th><td>La de una empresa parecida que cotiza en bolsa. <cite class="ts">S12 49:12</cite></td><td>Mayor que la del cobre: la mina es una inversión apalancada, porque sacar el mineral cuesta. <cite class="ts">S13 16:29–17:12</cite></td></tr>
+        <tr><th scope="row">Lo que se paga hoy</th><td>El trámite ante la FDA: no es S ni K. <cite class="ts">S12 37:57</cite></td><td>La exploración: es comprar información. <cite class="ts">S13 14:15</cite></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>AquaBounty · Cuando la opción vale menos que el árbol</h3>
+  <ol class="steps" aria-label="AquaBounty en cuatro pasos">
+    <li><b>Árbol ingenuo</b>La FDA aprueba con probabilidad de un tercio y la demanda puede ser alta, media o baja: cerca de 22. <cite class="ts">S12 10:13; 56:23</cite></li>
+    <li><b>Como opción</b><span lang="en">Call</span> con K = 26 y T = 3 años: vale 70,72. <cite class="ts">S12 35:40; 51:17–51:55</cite></li>
+    <li><b>Valor del proyecto</b>Un tercio del <span lang="en">call</span> menos el gasto en la FDA: 19,62. <cite class="ts">S12 52:48–53:24</cite></li>
+    <li><b>Por qué da menos</b>Tener la opción no es tener el activo: el riesgo es otro y la tasa también. <cite class="ts">S12 56:45–58:34</cite></li>
+  </ol>
+  <div class="note">
+    <p><span class="tag">La frase</span>«<span lang="en">With the option you can lose everything.</span>» El árbol descuenta todo con una sola tasa; la opción reconoce que es una apuesta más riesgosa. Lo que importa, dijo, es «<span lang="en">thinking like an option</span>». <cite class="ts">S12 26:57; 59:40</cite></p>
+  </div>
+
+  <div class="cols wide">
+    <div class="card">
+      <h4>Arundel · El derecho a la secuela</h4>
+      <ul>
+        <li>Comprar hoy el derecho a filmar la segunda parte es un <span lang="en">call</span>.</li>
+        <li>La primera película revela si conviene: «<span lang="en">can be good or bad. We don't know</span>». <cite class="ts">S12 25:20</cite></li>
+        <li>El <span lang="en">strike</span> es el costo de filmar. <cite class="ts">S12 36:17</cite></li>
+        <li>La sesión 11 no se grabó: esto es lo que el profesor recordó en la clase siguiente.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Antamina · La subasta</h4>
+      <ul>
+        <li>La valoración da el techo de la puja. Nunca se puja la valoración: el valor presente queda en cero. <cite class="ts">S13 04:44–05:57</cite></li>
+        <li>Perú puntuaba dos cosas: el pago inicial (B1) y la inversión prometida (B2), que pesaba 0,3. <cite class="ts">S13 54:03–55:38</cite></li>
+        <li>La promesa solo cuesta si explotas la mina; si te retiras, cuesta cero. Por eso: «<span lang="en">Everything on bet two</span>». <cite class="ts">S13 56:05–56:36; 59:21</cite></li>
+        <li>Perú dejó que cada postor eligiera su propio <span lang="en">strike</span>. «<span lang="en">It worked great for them.</span>» <cite class="ts">S13 1:06:54; 1:15:22</cite></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Laura Martin · Cuándo no usar opciones reales</h3>
+  <div class="cols wide">
+    <div class="card">
+      <h4>Dos pruebas</h4>
+      <ul>
+        <li>«<span lang="en">Real options don't always make sense.</span>» <cite class="ts">S14 01:00</cite></li>
+        <li>Prueba 1: ¿hay un costo real, que sale del bolsillo? Prueba 2: ¿hay información que se revela con el tiempo? <cite class="ts">S14 1:10:08–1:10:13</cite></li>
+        <li>«<span lang="en">An option without a strike price is the underlying asset.</span>» <cite class="ts">S14 1:04:09</cite></li>
+        <li>Capacidad que sobra no es una opción, y quizá el mercado ya la cuenta. <cite class="ts">S14 1:17:31</cite></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Múltiplos y flujo descontado</h4>
+      <ul>
+        <li>Los múltiplos solo comparan con empresas «parecidas»: sirven de control, no de valoración principal. <cite class="ts">S14 11:21; 40:39</cite></li>
+        <li>En el DCF del caso, 80 % del valor era valor terminal. <cite class="ts">S14 52:08</cite></li>
+        <li>Siempre se usan los dos. Si dan muy distinto: «<span lang="en">Ask why</span>». <cite class="ts">S14 1:19:08–1:19:28</cite></li>
+        <li>Si la flexibilidad no encaja en una opción, se lleva a los flujos con probabilidades. <cite class="ts">S14 1:20:11</cite></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note warn">
+    <p><span class="tag">Error típico</span>Llamar opción a todo. «<span lang="en">Everything is an option</span>» era su burla: sin <span lang="en">strike</span> que pagar y sin información que esperar, no hay opción que valorar. <cite class="ts">S14 1:08:41</cite></p>
+  </div>
+</section>
+
+<!-- ============ 5 · FINTECH ============ -->
+<section class="block" id="fintech" aria-labelledby="h-fintech">
+  <p class="kicker">Sección 5 · Sesiones 15 a 18</p>
+  <h2 id="h-fintech">Fintech: finanzas hechas con datos y tecnología</h2>
+  <p class="intro">Aquí no hay cuentas. Hay cuatro casos y una pregunta de fondo: cómo decide el sistema financiero a quién darle plata, y si la tecnología puede hacerlo mejor. «<span lang="en">The new name of the game is data.</span>» <cite class="ts">S15 15:20</cite></p>
+
+  <h3>Bitcoin · Dinero sin banco</h3>
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Un cuaderno donde toda la clase anota quién le pagó a quién. Todos tienen una copia y nadie puede borrar una línea. Si alguien quiere hacer trampa, tendría que cambiar más de la mitad de los cuadernos a la vez.</p>
+  </div>
+  <div class="cols wide">
+    <div class="card">
+      <h4>Cómo funciona</h4>
+      <ul>
+        <li>El problema: gastar dos veces la misma plata digital. «<span lang="en">I take a photo of a bill and I send it by email.</span>» <cite class="ts">S15 31:26</cite></li>
+        <li>El banco lo resuelve con un libro de registros. <cite class="ts">S15 33:10</cite></li>
+        <li><span lang="en">Blockchain</span> es una base de datos: sin dueño central, pública, y donde se agrega pero no se borra. <cite class="ts">S15 34:10–36:26</cite></li>
+        <li>La verdad es la cadena más larga; los mineros revisan que cada pago sea válido. <cite class="ts">S15 39:43; 45:16</cite></li>
+        <li>No es barato: a los mineros se les paga más de lo que cobra una tarjeta. <cite class="ts">S15 49:12</cite></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>¿Es dinero? ¿Es inversión?</h4>
+      <ul>
+        <li>El dinero hace tres cosas: sirve para pagar, para poner precios y para guardar valor. <cite class="ts">S15 51:41–56:05</cite></li>
+        <li>Bitcoin falla en guardar valor: «<span lang="en">They can lose thirty percent in ten seconds</span>». «<span lang="en">Clearly not money.</span>» <cite class="ts">S15 57:29; 1:04:48</cite></li>
+        <li>No da flujos: «<span lang="en">We have no idea how to value it</span>». Eso no significa que valga cero. <cite class="ts">S15 1:05:20; 1:08:38</cite></li>
+        <li>Para una cartera importa la beta, no la volatilidad. Y cuando el mercado cae, Bitcoin cae con él: «<span lang="en">You cannot hide in Bitcoin</span>». <cite class="ts">S16 16:53–17:57</cite></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Ethereum y DeFi · Contratos que se cumplen solos</h3>
+  <div class="cols wide">
+    <div class="card">
+      <h4>Las piezas</h4>
+      <ul>
+        <li>Ethereum es «<span lang="en">a blockchain that has a computer inside</span>»: corre reglas del tipo «si pasa esto, haz aquello». <cite class="ts">S16 26:22–27:00</cite></li>
+        <li>Monedas estables: las algorítmicas, las respaldadas con cripto y las respaldadas con dólares en un banco. <cite class="ts">S16 39:15; 40:47; 44:18</cite></li>
+        <li>La promesa de DeFi es más competencia. <cite class="ts">S16 56:03</cite></li>
+        <li>Su duda: «<span lang="en">I don't believe that you can remove trust from financial systems</span>». <cite class="ts">S16 51:54</cite></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Uniswap: una casa de cambio sin empleados</h4>
+      <p class="formula">x × y = k</p>
+      <ul>
+        <li>Un fondo tiene 100 ETH a $1.500 y 150.000 DAI: k = 15.000.000.</li>
+        <li>Alguien saca 1 ETH. Quedan 99, así que el fondo necesita 15.000.000 ÷ 99 = 151.515 DAI.</li>
+        <li>Pagó 1.515 DAI por algo que valía 1.500: el precio subió solo. <cite class="ts">S16 1:06:23–1:10:45</cite></li>
+        <li>Quien pone la plata cobra una comisión: «<span lang="en">I'm not doing this for free</span>». <cite class="ts">S16 1:08:28</cite></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note ok">
+    <p><span class="tag">En simple</span>Una máquina expendedora que cambia el precio sola: cuanto menos queda de algo, más caro lo vende. Nadie la atiende; la regla está escrita en el contrato.</p>
+  </div>
+
+  <h3>Cumplo y Kueski · El mismo problema, dos modelos</h3>
+  <div class="tbl">
+    <table>
+      <caption>Dos fintech que prestan a quien el banco no atiende</caption>
+      <thead><tr><th scope="col">Pregunta</th><th scope="col">Cumplo (Chile)</th><th scope="col">Kueski (México)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">¿Quién carga el riesgo?</th><td>Los inversionistas.</td><td>Kueski: presta su propia plata.</td></tr>
+        <tr><th scope="row">¿De qué vive?</th><td>De comisiones a los dos lados.</td><td>De los intereses.</td></tr>
+        <tr><th scope="row">¿Es una plataforma?</th><td>Sí: junta empresas con inversionistas.</td><td>No.</td></tr>
+        <tr><th scope="row">¿Cuánto capital necesita?</th><td>Poco.</td><td>Mucho.</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">«<span lang="en">Two fintechs that try to solve the same problem with a completely different approach.</span>» <cite class="ts">S18 00:02; 08:37–17:58</cite></td></tr></tfoot>
+    </table>
+  </div>
+  <div class="cols wide">
+    <div class="card">
+      <h4>Cumplo: por qué funciona</h4>
+      <ul>
+        <li>Ataca dos fallas del mercado: el banco no conoce bien al cliente y hay poca competencia. <cite class="ts">S17 15:13</cite></li>
+        <li>Las pymes son riesgosas «<span lang="en">for the models</span>» de los bancos. «<span lang="en">It is not the same as they are risky. Period.</span>» <cite class="ts">S17 17:16–17:24</cite></li>
+        <li>Efecto de red cruzado: más empresas atraen inversionistas, y al revés. <cite class="ts">S17 41:19–42:23</cite></li>
+        <li>Quien le debe a personas paga mejor que quien le debe a un banco sin cara: la «señora Juanita». <cite class="ts">S17 1:10:01–1:11:32</cite></li>
+        <li>La receta: «<span lang="en">tech plus behavioral economics</span>». <cite class="ts">S17 1:15:21</cite></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Kueski: prestar con otros datos</h4>
+      <ul>
+        <li>Tres preguntas sobre quien pide: ¿eres quien dices?, ¿quieres pagar?, ¿puedes pagar? <cite class="ts">S18 24:52</cite></li>
+        <li>La misma persona parece más riesgosa en un país donde el banco no ve sus datos. <cite class="ts">S18 30:25–30:33</cite></li>
+        <li>Datos sustitutos: la huella digital, cómo usas la página, tus transacciones. <cite class="ts">S18 31:19–33:32</cite></li>
+        <li>No se busca la causa, sino acertar: «<span lang="en">We just want to get predictive power</span>». <cite class="ts">S18 45:19</cite></li>
+        <li>Se empieza con préstamos chicos y se aprende; al principio se pierde plata. <cite class="ts">S18 09:39; 35:50</cite></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <p><span class="tag">La frase</span>«<span lang="en">Same activity, same regulation</span>»: si haces lo mismo que un banco, te regulan como a un banco. Cumplo no capta depósitos y Kueski presta plata propia; por eso se regulan distinto. <cite class="ts">S17 21:53–23:14</cite> <cite class="ts">S18 09:14</cite></p>
+  </div>
+</section>
+
+<!-- ============ FÓRMULAS ============ -->
+<section class="block" id="formulas" aria-labelledby="h-formulas">
+  <p class="kicker">Para tener a mano</p>
+  <h2 id="h-formulas">Las fórmulas en una hoja</h2>
+  <p class="intro">Cuatro grupos. Cada fórmula con lo que significa en una línea.</p>
+  <div class="cols wide" style="grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))">
+    <div class="card">
+      <h3>Opciones</h3>
+      <dl class="kv">
+        <dt><span lang="en">Call</span> al vencer</dt><dd>máx(S<sub>T</sub> − K, 0)</dd>
+        <dt><span lang="en">Put</span> al vencer</dt><dd>máx(K − S<sub>T</sub>, 0)</dd>
+        <dt>Punto de equilibrio</dt><dd><span lang="en">Call</span>: K + prima. <span lang="en">Put</span>: K − prima.</dd>
+        <dt>Paridad</dt><dd>S + P = C + valor presente de K</dd>
+        <dt>Binomial</dt><dd>p = (1 + r − d) / (u − d); C<sub>0</sub> = [p·C<sub>u</sub> + (1 − p)·C<sub>d</sub>] / (1 + r); u = e<sup>σ</sup>, d = 1/u</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Cobertura</h3>
+      <dl class="kv">
+        <dt>Exposición</dt><dd>ΔV / ΔS: la pendiente.</dd>
+        <dt><span lang="en">Forward</span> comprado</dt><dd>Paga S<sub>T</sub> − F.</dd>
+        <dt>Costo cubierto</dt><dd>Q × F: ya no depende de S.</dd>
+        <dt>Ratio de cobertura</dt><dd>β = pendiente de la regresión de cambios; R² = parte del riesgo que se elimina.</dd>
+        <dt>Contratos</dt><dd>β × cantidad a cubrir ÷ tamaño del contrato.</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Valoración</h3>
+      <dl class="kv">
+        <dt>Tasa en otra moneda</dt><dd>1 + k<sub>MX</sub> = (1 + k<sub>EU</sub>) × (1 + π<sub>MX</sub>) / (1 + π<sub>EU</sub>)</dd>
+        <dt><span lang="en">Forward</span> por paridad</dt><dd>F = S<sub>0</sub> × (1 + i<sub>MX</sub>) / (1 + i<sub>EU</sub>)</dd>
+        <dt>Beta con deuda</dt><dd>β<sub>L</sub> = β<sub>U</sub> ÷ (E/V)</dd>
+        <dt>Capital propio</dt><dd>r<sub>E</sub> = r<sub>f</sub> + β<sub>L</sub> × prima de mercado + <span lang="en">spread</span> soberano</dd>
+        <dt>Perpetuidad</dt><dd>Valor = flujo del año 1 ÷ (tasa − crecimiento)</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>Opciones reales y DeFi</h3>
+      <dl class="kv">
+        <dt>Proyecto con etapa previa</dt><dd>Probabilidad × <span lang="en">call</span> − valor presente del gasto previo. AquaBounty: ⅓ × 70,72 − 3,95 = 19,62.</dd>
+        <dt>Volatilidad de la mina</dt><dd>σ² = σ<sub>Q</sub>² + (L × σ<sub>P</sub>)², con L ≈ 2 y riesgos independientes. <cite class="ts">S13 17:45–17:57; 28:23–30:03</cite></dd>
+        <dt>Puntaje de Antamina</dt><dd>B1 + 0,3 × B2</dd>
+        <dt><span lang="en">Strike</span> en Antamina</dt><dd>K = 0,7 × X + 0,3 × máx(B2, X) <cite class="ts">S13 1:04:19–1:05:53</cite></dd>
+        <dt>Fondo de liquidez</dt><dd>x × y = k</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GLOSARIO ============ -->
+<section class="block" id="glosario" aria-labelledby="h-glosario">
+  <p class="kicker">Glosario</p>
+  <h2 id="h-glosario">Veinte palabras, en simple</h2>
+
+  <h3>Opciones</h3>
+  <dl class="gloss">
+    <div><dt><span lang="en">Call</span></dt><dd>Derecho a comprar a un precio ya fijado.</dd></div>
+    <div><dt><span lang="en">Put</span></dt><dd>Derecho a vender a un precio ya fijado.</dd></div>
+    <div><dt><span lang="en">Strike</span> (precio de ejercicio)</dt><dd>El precio fijado en la opción.</dd></div>
+    <div><dt>Prima</dt><dd>Lo que se paga hoy por tener la opción.</dd></div>
+    <div><dt><span lang="en">Forward</span></dt><dd>Obligación de comprar o vender en una fecha futura a un precio pactado hoy.</dd></div>
+  </dl>
+
+  <h3 style="margin-top:20px">Gestión de riesgos</h3>
+  <dl class="gloss">
+    <div><dt>Exposición</dt><dd>Cuánto cambia tu valor cuando se mueve un precio. Es la pendiente.</dd></div>
+    <div><dt>Cobertura (<span lang="en">hedge</span>)</dt><dd>Operación con la pendiente contraria a tu exposición.</dd></div>
+    <div><dt>Riesgo de base</dt><dd>Lo que queda cuando te cubres con un activo parecido, pero no igual.</dd></div>
+    <div><dt><span lang="en">Swap</span></dt><dd>Intercambio de pagos durante varios años. Un paquete de <span lang="en">forwards</span>.</dd></div>
+    <div><dt><span lang="en">Collar</span></dt><dd>Comprar un piso y vender un techo; suele salir sin prima.</dd></div>
+  </dl>
+
+  <h3 style="margin-top:20px">Valoración</h3>
+  <dl class="gloss">
+    <div><dt>Valor actual neto (VAN)</dt><dd>Lo que vale hoy un proyecto, ya restada la inversión.</dd></div>
+    <div><dt>Costo de capital (WACC)</dt><dd>Rendimiento mínimo que se le pide a un proyecto: promedio del costo de la deuda y del capital propio.</dd></div>
+    <div><dt>Beta</dt><dd>Cuánto se mueve un activo cuando se mueve el mercado.</dd></div>
+    <div><dt><span lang="en">Spread</span> soberano</dt><dd>Lo que paga de más el bono de un país frente al de EE. UU.</dd></div>
+    <div><dt>Paridad</dt><dd>Regla que amarra tipos de cambio, tasas de interés e inflación entre dos países.</dd></div>
+  </dl>
+
+  <h3 style="margin-top:20px">Opciones reales y fintech</h3>
+  <dl class="gloss">
+    <div><dt>Opción real</dt><dd>Derecho a invertir, o a no invertir, en un proyecto más adelante.</dd></div>
+    <div><dt>Valor terminal</dt><dd>Lo que vale el negocio después del último año proyectado.</dd></div>
+    <div><dt><span lang="en">Blockchain</span></dt><dd>Base de datos compartida donde se agrega y no se borra.</dd></div>
+    <div><dt>Moneda estable (<span lang="en">stablecoin</span>)</dt><dd>Criptomoneda diseñada para valer siempre un dólar.</dd></div>
+    <div><dt>Plataforma</dt><dd>Negocio que junta a dos grupos y vale más cuanta más gente hay de cada lado.</dd></div>
+  </dl>
+</section>
+
+<!-- ============ FUENTES ============ -->
+<section class="block" id="fuentes" aria-labelledby="h-fuentes">
+  <p class="kicker">Fuentes y límites</p>
+  <h2 id="h-fuentes">De dónde sale cada cosa y qué no se pudo comprobar</h2>
+  <div class="tbl">
+    <table>
+      <caption>Fuentes usadas</caption>
+      <thead><tr><th scope="col">Fuente</th><th scope="col">Qué aporta</th><th scope="col">Límite</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">16 transcripciones de clase</th><td>Todo lo que lleva sesión y minuto.</td><td>Son automáticas y en inglés; algunos números se oyen mal.</td></tr>
+        <tr><th scope="row">Grabación del aviso de examen</th><td>Tema, formato y material permitido.</td><td>Dura tres minutos y se corta.</td></tr>
+        <tr><th scope="row">Guía «Index.ICF&amp;F.General»</th><td>La estructura del curso.</td><td>Varios de sus minutos no coinciden con el audio; aquí van los cotejados.</td></tr>
+        <tr><th scope="row">Casos del curso</th><td>Cifras de Keller, Libia, AIFS, GM, Disney y Ariel.</td><td>Se cotejaron las cifras citadas, no todos los anexos ni las hojas de cálculo de clase.</td></tr>
+        <tr><th scope="row">Tareas del grupo y apuntes</th><td>Números de Ariel y de Dow.</td><td>Sin calificar; no son del profesor.</td></tr>
+        <tr><th scope="row">Casos de práctica</th><td>F. Mayer Imports y Nextel Perú.</td><td>No hay solución oficial: los resultados son cálculo propio.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Cinco avisos sobre el audio</h3>
+    <ul>
+      <li>La grabación rotulada «Sesión 11» es la clase de AquaBounty, que es la sesión 12 del curso; aquí se cita como S12. Las sesiones 10 (Dow) y 11 (Arundel) no tienen grabación.</li>
+      <li>Citigroup: el audio dice 88 y 43 millones, y en otro momento 80, 78 y 45. Aquí van 88 y 43; un árbol de tres pasos con la tasa del caso (2,28 %) da 88.</li>
+      <li>General Motors: el audio dice 883 mil millones de yenes de exposición; con los datos de la propia clase salen 863. Por eso la cifra no aparece arriba.</li>
+      <li>Uniswap: el audio dice «<span lang="en">fifty million</span>» para k. Con 100 ETH a 1.500 son 15 millones, que es lo que cuadra con los 1.515.</li>
+      <li>Cumplo: las cifras de tasas las citaron compañeros desde el caso, no el profesor; por eso no aparecen.</li>
+    </ul>
+  </div>
+</section>
+
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Síntesis de estudio elaborada a partir de las grabaciones de clase del curso International Corporate Finance &amp; Fintech (MBA, Módulo 9, INCAE). Las transcripciones son automáticas: ante cualquier diferencia, prevalece el material del profesor. Las comparaciones marcadas «En simple» son de esta guía. No es asesoría de inversión.</p>
+  </div>
+</footer>
+<script>
+/* Buscador del documento: sin librerías. Ignora mayúsculas y tildes. */
+(function(){
+  var toc=document.querySelector('.toc'),main=document.querySelector('main');
+  var openBtn=toc.querySelector('.sopen'),input=toc.querySelector('.sbar input'),count=toc.querySelector('.scount'),list=toc.querySelector('.sres');
+  var MAX=80,units=null,res=[],total=0,cur=-1,hit=null;
+  var SEL='h2,h3,h4,caption,p,li,dt,tbody tr,tfoot td';
+
+  // Quita tildes y mayúsculas sin cambiar la longitud, para que las posiciones sirvan en el texto original.
+  function norm(s){var n='';for(var ch of s){var b=ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();n+=b.length===ch.length?b:ch}return n}
+  function clean(s){return s.replace(/\s+/g,' ').replace(/ ([.,;:])/g,'$1').trim()}
+  // Texto de un elemento, separando las piezas que en pantalla van aparte (etiquetas, citas, cifras).
+  function txt(el){var s='';el.childNodes.forEach(function(n){if(n.nodeType===3)s+=n.data;else if(n.nodeType===1)s+=n.matches('.tag,.ts,small,.kpi span,.steps b,dd')?' '+txt(n)+' ':txt(n)});return s}
+  function where(el){
+    var sec=el.closest('section.block'),top=sec&&sec.querySelector('h2'),sub='';
+    for(var k=el;k&&k.parentNode!==sec;)k=k.parentNode;            // hijo directo de la sección
+    for(;k;k=k.previousElementSibling)if(k.tagName==='H3'){top=k;break}  // subtítulo «Eje n» anterior
+    var tb=el.closest('table');
+    if(tb&&tb.caption&&el.tagName!=='CAPTION')sub=[].filter.call(tb.caption.childNodes,function(n){return n.nodeName!=='SMALL'}).map(function(n){return n.textContent}).join('');
+    else{var box=el.closest('.card,.note'),h=box&&box.querySelector('h3,h4,.tag');if(h&&h!==el&&!h.contains(el))sub=h.textContent}
+    if(top===el)top=el.tagName==='H2'?null:sec.querySelector('h2');
+    return [top?top.textContent:'',sub].map(clean).filter(Boolean).join(' › ')
+  }
+  function build(){
+    units=[];
+    main.querySelectorAll(SEL).forEach(function(el){
+      var tr=el.tagName==='TR';
+      if(el.closest('[aria-hidden=true]')||(!tr&&(el.closest('tbody')||el.querySelector(SEL))))return;
+      var raw=tr?[].map.call(el.cells,function(c){return clean(txt(c))}).filter(Boolean).join(' · ')
+             :el.tagName==='DT'?txt(el)+': '+(el.nextElementSibling?txt(el.nextElementSibling):''):txt(el);
+      var t=clean(raw);if(t)units.push({el:el,t:t,n:norm(t),w:where(el)});
+    });
+  }
+  function snippet(u,q,words){
+    var p=u.n.indexOf(q);if(p<0)p=u.n.indexOf(words[0]);
+    var a=Math.max(0,p-70),b=Math.min(u.t.length,p+150);
+    if(a>0){var s=u.t.indexOf(' ',a);if(s>-1&&s<p)a=s+1}
+    if(b<u.t.length){var e=u.t.lastIndexOf(' ',b);if(e>p+q.length)b=e}
+    var span=document.createElement('span');span.className='snip';
+    var slice=u.t.slice(a,b),ns=u.n.slice(a,b),i=0;
+    var re=new RegExp((u.n.indexOf(q)>-1?[q]:words).slice().sort(function(x,y){return y.length-x.length}).map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|'),'g'),m;
+    if(a>0)span.append('… ');
+    while((m=re.exec(ns))){span.append(slice.slice(i,m.index));var mk=document.createElement('mark');mk.textContent=slice.slice(m.index,m.index+m[0].length);span.append(mk);i=m.index+m[0].length}
+    span.append(slice.slice(i));if(b<u.t.length)span.append(' …');
+    return span
+  }
+  function status(){count.textContent=!total?(norm(input.value.trim()).length>1?'Sin resultados':''):(cur<0?total+(total===1?' resultado':' resultados'):(cur+1)+' de '+res.length)}
+  function run(){
+    if(!units)build();
+    var q=norm(clean(input.value)),words=q.split(' ').filter(function(w){return w.length>2});if(!words.length)words=[q];
+    list.textContent='';res=[];total=0;cur=-1;clearHit();
+    if(q.length>1){
+      var all=units.filter(function(u){return words.every(function(w){return u.n.indexOf(w)>-1})});
+      total=all.length;
+      // la frase exacta primero; después, los bloques que contienen todas las palabras, en orden de lectura
+      res=all.filter(function(u){return u.n.indexOf(q)>-1}).concat(all.filter(function(u){return u.n.indexOf(q)<0})).slice(0,MAX);
+      res.forEach(function(u,i){
+        var li=document.createElement('li'),b=document.createElement('button'),w=document.createElement('span');
+        b.type='button';w.className='where';w.textContent=u.w||'Título de sección';b.append(w,snippet(u,q,words));
+        b.addEventListener('click',function(){go(i)});li.append(b);list.append(li);
+      });
+      if(total>MAX){var more=document.createElement('li');more.className='more';more.textContent='Se muestran '+MAX+' de '+total+'. Escribe algo más preciso.';list.append(more)}
+    }
+    list.scrollTop=0;status();
+  }
+  function clearHit(){if(hit){hit.classList.remove('hit');hit=null}}
+  function go(i){
+    if(!res.length)return;
+    cur=(i+res.length)%res.length;
+    [].forEach.call(list.querySelectorAll('button'),function(b,k){if(k===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+    var li=list.children[cur];list.scrollTop=li.offsetTop-(list.clientHeight-li.offsetHeight)/2;
+    clearHit();hit=res[cur].el;hit.classList.add('hit');
+    // salto directo: en un documento largo el desplazamiento animado tarda demasiado
+    var root=document.documentElement;root.style.scrollBehavior='auto';
+    window.scrollTo(0,hit.getBoundingClientRect().top+window.scrollY-toc.offsetHeight-18);root.style.scrollBehavior='';
+    status();
+  }
+  function open(){toc.classList.add('searching');openBtn.setAttribute('aria-expanded','true');input.focus();input.select()}
+  function close(){toc.classList.remove('searching');openBtn.setAttribute('aria-expanded','false');clearHit();openBtn.focus()}
+
+  openBtn.hidden=false;
+  openBtn.addEventListener('click',open);
+  toc.querySelector('.sclose').addEventListener('click',close);
+  toc.querySelector('.sprev').addEventListener('click',function(){go(cur-1)});
+  toc.querySelector('.snext').addEventListener('click',function(){go(cur+1)});
+  toc.querySelector('.sbar').addEventListener('submit',function(e){e.preventDefault()});
+  input.addEventListener('input',run);
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){close()}
+    else if(e.key==='Enter'||e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();go(e.key==='ArrowUp'||(e.key==='Enter'&&e.shiftKey)?(cur<0?-1:cur-1):cur+1)}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();open()}});
+})();
+</script>
+</body>
+</html>
